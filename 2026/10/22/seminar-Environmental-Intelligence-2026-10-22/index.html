@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>'Environmental Intelligence: from measurement to decision' - Sai (Emily) Peng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Fira+Sans:wght@400;500;700;800&family=Source+Code+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/blog-post.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="../../../../index.html">Sai (Emily) Peng</a>
+      <nav class="nav-links">
+        <a href="../../../../index.html">Home</a>
+        <a href="../../../../publications.html">Publications</a>
+        <a href="../../../../awards.html">Awards</a>
+        <a href="../../../../service.html">Service</a>
+        <a href="../../../../blogs.html" class="active">Blogs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <article class="post-card">
+      <a class="back-link" href="../../../../blogs.html">Back to blogs</a>
+      <p class="kicker">keeplearning / seminars</p>
+      <h1>'Environmental Intelligence: from measurement to decision'</h1>
+      <div class="post-meta">
+        <time datetime="2026-10-22">2026-10-22</time>
+        <div class="tags"><span>SeminarNotes</span><span>environmental sensing</span><span>sensors</span><span>Nature Sensors</span></div>
+      </div>
+      <div class="post-content">
+<blockquote>
+<p>Notes from an online seminar on Environmental Intelligence (EI): how environmental sensing turns measurements into decisions, with examples from recent sensor papers and an editor's view on what makes a sensing paper stand out.</p>
+</blockquote>
+<h2 id="seminar-information">Seminar information</h2>
+<ul>
+<li><strong>Presenter:</strong> Giovanni Maria Matrone</li>
+<li><strong>Date:</strong> 2026-10-22</li>
+<li><strong>Format:</strong> Online seminar</li>
+<li><strong>Topic keywords:</strong> environmental sensing, environmental intelligence, multiscale monitoring, sensor deployment, scientific publishing</li>
+</ul>
+<h2 id="1-the-ei-framework-from-measurement-to-decision">1. The EI framework: from measurement to decision</h2>
+<p>EI is presented as a <strong>recurring</strong> framework that translates data into potential actions:</p>
+<ol>
+<li><strong>Question</strong> – start from a decision-relevant question</li>
+<li><strong>Observation</strong> – sense / measure what the question needs</li>
+<li><strong>Interpretation</strong> – turn data into meaning (models, analysis)</li>
+<li><strong>Decision</strong> – act or recommend an action</li>
+<li><strong>Verification</strong> – check the outcome, which feeds back into a new question</li>
+</ol>
+<p>Two layers run across the whole chain:</p>
+<ul>
+<li><strong>Requirements</strong> (top-down): the question decides what is worth measuring, and with what accuracy, resolution and coverage.</li>
+<li><strong>Uncertainty</strong> (bottom-up): it accumulates from sensor to model to interpretation, and the decision inherits all of it.</li>
+</ul>
+<h2 id="2-measuring-across-length-and-time-scales">2. Measuring across length and time scales</h2>
+<p>No single platform is enough. Three complementary layers:</p>
+<ul>
+<li><strong>Satellites</strong> – wide coverage, coarser resolution</li>
+<li><strong>Mobile platforms</strong> – vehicles and portable stations capturing urban / landscape gradients</li>
+<li><strong>Reference stations</strong> – fixed, high-accuracy anchors used to calibrate the others</li>
+</ul>
+<h2 id="3-publication-activity-in-environmental-sensing">3. Publication activity in environmental sensing</h2>
+<p><strong>Three eras of sensing (last 30 years):</strong></p>
+<table>
+<thead><tr><th>Era</th><th>Characteristics</th></tr></thead>
+<tbody>
+<tr><td>Traditional (pre-2000s)</td><td>Physical sample collection, static single-shot measurements</td></tr>
+<tr><td>Expansion (2000s–2010s)</td><td>First wireless networks, higher frequency, more distributed readings</td></tr>
+<tr><td>Intelligent (2020s–now)</td><td>Cloud-based monitoring, automated high-frequency readings</td></tr>
+<tr><td>Future?</td><td>Open question</td></tr>
+</tbody></table>
+<p><strong>Air quality case study</strong> (Environ. Sci.: Atmos. 2026, 6(7), 997–1012):</p>
+<ul>
+<li>1,080 publications on air quality in 2023–2025</li>
+<li>Typical annual growth rate of ~15%</li>
+<li>The US is the most prolific country</li>
+<li>International collaboration rate ~22%, lower in developing regions such as Africa and South America</li>
+</ul>
+<h2 id="4-what-environmental-sensing-enables-now-and-what-is-missing">4. What environmental sensing enables now – and what is missing</h2>
+<table>
+<thead><tr><th>Domain</th><th>What works</th><th>Missing characteristic</th></tr></thead>
+<tbody>
+<tr><td>Air & emission</td><td>Affordable networks, calibration & source attribution, satellite integration, existing infrastructure</td><td><strong>Intermittent events</strong></td></tr>
+<tr><td>Water</td><td>Multi-parameter, selective detection, handling interferences</td><td><strong>Representative sampling, multi-chemical</strong></td></tr>
+<tr><td>Soil & plant</td><td>Field measurement, pH + contaminants, proximal monitoring</td><td><strong>Scaling (organ to field)</strong></td></tr>
+<tr><td>Radiation (sun)</td><td>UV damage, light pollution, PV performance</td><td><strong>Long-/short-term records</strong></td></tr>
+<tr><td>Ecosystem</td><td>Acoustic + imaging, chemical + radiation</td><td><strong>Continuous, long-/short-term, prediction</strong></td></tr>
+</tbody></table>
+<p>Common thread: sensors work well *at a point and a moment*, while decisions need <strong>continuity, coverage and scaling</strong>.</p>
+<h2 id="5-building-a-sensing-system-the-amazon-case">5. Building a sensing system – the Amazon case</h2>
+<p>General workflow: <strong>internal factors → external factors → building a sensor → observing across scales → connecting the dots → actions</strong>.</p>
+<p>Applied to the Amazon:</p>
+<ol>
+<li>Forest influence</li>
+<li>Human emissions</li>
+<li><strong>ATTO (Amazon Tall Tower Observatory)</strong> as a multimodal sensor</li>
+<li>Observing across scales</li>
+<li>Connecting the dots</li>
+</ol>
+<p><strong>What ATTO measures</strong></p>
+<ul>
+<li>*Tall tower*</li>
+<li>Meteorology, turbulence and energy exchange: temperature/humidity probes, wind sensors, sonic anemometers</li>
+<li>Greenhouse and reactive gases: high-precision analysers with switched-height sampling, ozone, NOx and OH-reactivity</li>
+<li>Aerosols (size, abundance, chemistry, optics): SMPS, MAAPs, fluorescence/bioaerosol instruments</li>
+<li>*RoLi*: sensors moving vertically along the tower → vertical profiles</li>
+<li>*On the ground*: soil, vegetation and ecosystem observations</li>
+<li>*Nearby (Campina)*: clouds, precipitation and atmospheric profiles</li>
+</ul>
+<p>The whole site acts as one sensor spanning ground, canopy and atmosphere.</p>
+<h2 id="6-foundations-for-ei-three-cases-from-nature-sensors">6. Foundations for EI – three cases from *Nature Sensors*</h2>
+<h3 id="measuring-beyond-the-state-of-the-art">① Measuring beyond the state of the art</h3>
+<p><strong>ML-designed bifunctional nanoprobes for self-calibrated tracking of nanoplastics</strong> (Yan, N. et al. *Nat. Sens.* 1, 878–890 (2026))</p>
+<ul>
+<li>Fluorescent (AIE) nanoparticles carrying a metal tag (Pt, Fe, Pd, Au, Zn)</li>
+<li>Four-dimensional quantitative framework linking <strong>fluorescence, metal, time and concentration</strong>: fluorescence tells *where*, the metal signal tells *how much*</li>
+<li>>90% recovery in complex matrices</li>
+<li>Reveals higher cellular uptake, long-term retention and transgenerational transfer of nanoplastics – beyond what fluorescence alone could show</li>
+</ul>
+<h3 id="continuous-and-reliable-monitoring">② Continuous and reliable monitoring</h3>
+<p><strong>Field-deployable full-range underwater pH sensor using a polyprotic SERS probe</strong> (Zhang, Z. et al. *Nat. Sens.* 1, 788–798 (2026))</p>
+<ul>
+<li>Electrode-based pH sensors suffer from drift, corrosion and narrow ranges, especially at extreme pH and high salinity</li>
+<li>Fibre-optic SERS probe: a polyprotic molecule on gold changes its Raman fingerprint with protonation state → optical readout over pH 0–14</li>
+<li>Error < 0.2 pH units, salt tolerance up to 1 M NaCl</li>
+<li>Rapid reversibility (response ~1 min) and photostability</li>
+<li>Deployed by ROV at depths up to 10 m in seawater and groundwater</li>
+</ul>
+<h3 id="extracting-and-processing-information">③ Extracting and processing information</h3>
+<p><strong>In-sensor wireless computing for intelligent remote sensing</strong> (Wang, Y. et al. *Nat. Sens.* 1, 425–435 (2026))</p>
+<ul>
+<li>Satellites collect far more image data than the downlink can carry</li>
+<li>Optical compressive sensing: lens + microlens array perform a Fourier transform; the photoconductor array records spatial frequencies instead of pixels</li>
+<li>Frequency-division multiplexing encodes the signals for direct wireless transmission</li>
+<li>Accuracy comparable to full-size images, with transmission latency reduced by up to <strong>96.8%</strong></li>
+</ul>
+<h2 id="7-an-editor-s-perspective-what-we-ask-for">7. An editor's perspective: what we ask for</h2>
+<ul>
+<li>Is the sensing paradigm <strong>novel</strong>?</li>
+<li>Is the measurement <strong>trustworthy</strong>?</li>
+<li>Does it work under <strong>relevant conditions</strong>?</li>
+<li>Can the system be <strong>deployed</strong>? Is it <strong>scalable</strong>?</li>
+<li>Does the sensor increase our understanding of a <strong>physical phenomenon</strong>?</li>
+<li>Does it resolve an important <strong>environmental question</strong>?</li>
+<li>By linking different standard acquisitions, does the framework uniquely provide <strong>unexplored understanding</strong>?</li>
+</ul>
+<blockquote>
+<p>Take-home: a better sensor is not enough. A strong sensing paper carries the device all the way to new insight or a decision – closing the loop of the EI framework.</p>
+</blockquote>
+<h2 id="questions-worth-asking">Questions worth asking</h2>
+<ul>
+<li>How is uncertainty communicated to decision-makers in practice?</li>
+<li>For intermittent events, is the bottleneck sampling frequency, spatial density, or detection/triggering logic?</li>
+<li>How do ATTO-level insights transfer to low-cost networks in under-sampled regions?</li>
+<li>For the SERS pH probe, what limits long-term field deployment – biofouling of the gold surface?</li>
+<li>How do editors weigh *novel* against *trustworthy* when field validation is limited?</li>
+</ul>
+<h2 id="personal-reflections">Personal reflections</h2>
+<p>This is the first time I have attended a seminar which was held by Nature editors. I think I learned a lot about how to write a good paper, how to make your points attractive and convincing, and how to make your research more impactful. I also learned a lot about environmental sensing, which is a very interesting topic. I think it is very important to have a good understanding of the environmental issues we are facing, and how we can use technology to monitor and mitigate them.</p>
+<p>Hope in the future, I can also contribute to this field and make a difference.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Yan, N., Wong, T.Y., Xie, M. et al. *Nat. Sens.* 1, 878–890 (2026).</li>
+<li>Zhang, Z., Chen, Y., Wu, Y. et al. *Nat. Sens.* 1, 788–798 (2026).</li>
+<li>Wang, Y., Yang, Y., Yang, N. et al. *Nat. Sens.* 1, 425–435 (2026).</li>
+<li>Rouet-Leduc, B., Hulbert, C. *Nat. Commun.* 15, 3801 (2024).</li>
+<li>Wang, Y., Jang, H.J., Topel, M. et al. *Nat. Water* 3, 1187–1197 (2025).</li>
+<li>Feng, J., Sun, S., Hu, H. et al. *Nat. Commun.* 17, 9410 (2026).</li>
+<li>Jiang, H., Yao, L., Qin, J. et al. *Nat. Clim. Chang.* 16, 566–574 (2026).</li>
+<li>Aguirre-Gutiérrez, J., Cortes, I., Nunes, M.H. et al. *Nat. Rev. Biodivers.* 2.</li>
+<li>*Environ. Sci.: Atmos.* 6(7), 997–1012 (2026).</li>
+</ol>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Sai (Emily) Peng</p>
+  </footer>
+</body>
+</html>

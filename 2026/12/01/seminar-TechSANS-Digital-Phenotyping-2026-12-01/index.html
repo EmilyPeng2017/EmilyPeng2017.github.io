@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>'TechSANS: An X-Ray of a Digital Phenotyping Study' - Sai (Emily) Peng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Fira+Sans:wght@400;500;700;800&family=Source+Code+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/blog-post.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="../../../../index.html">Sai (Emily) Peng</a>
+      <nav class="nav-links">
+        <a href="../../../../index.html">Home</a>
+        <a href="../../../../publications.html">Publications</a>
+        <a href="../../../../awards.html">Awards</a>
+        <a href="../../../../service.html">Service</a>
+        <a href="../../../../blogs.html" class="active">Blogs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <article class="post-card">
+      <a class="back-link" href="../../../../blogs.html">Back to blogs</a>
+      <p class="kicker">keeplearning / seminars</p>
+      <h1>'TechSANS: An X-Ray of a Digital Phenotyping Study'</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-01">2026-12-01</time>
+        <div class="tags"><span>SeminarNotes</span><span>digital phenotyping</span><span>digital biomarkers</span><span>mobile health</span><span>cognitive impairment</span><span>wearable sensors</span><span>Cambridge</span></div>
+      </div>
+      <div class="post-content">
+<blockquote>
+<p>Notes from the University of Cambridge Mobile Health Seminar: a candid look inside TechSANS, a study that tries to assess cognitive health in older adults from smartphone and smartwatch data. The talk covered the design, the first results, and the human problems that come up when "passive" sensing meets real life.</p>
+</blockquote>
+<h2 id="seminar-information">Seminar information</h2>
+<ul>
+<li><strong>Presenter:</strong> Edison Thomaz, Ph.D., Associate Professor, Chandra Dept. of Electrical and Computer Engineering, The University of Texas at Austin</li>
+<li><strong>Date:</strong> 2026-12-01</li>
+<li><strong>Series:</strong> University of Cambridge Mobile Health Seminar (online)</li>
+<li><strong>Topic keywords:</strong> digital phenotyping, digital biomarkers, mild cognitive impairment (MCI), passive sensing, gait, keystroke dynamics, adherence</li>
+</ul>
+<h2 id="1-what-is-digital-phenotyping">1. What is digital phenotyping?</h2>
+<p>A *phenotype* is how a person's genes and environment show up in observable traits: behaviour, cognition, mood. <strong>Digital phenotyping</strong> measures these traits continuously, in daily life, using data from personal devices such as smartphones and smartwatches, instead of relying only on occasional questionnaires or clinic tests.</p>
+<p><strong>TechSANS</strong> = *Technology for Smartphone Assessment of Neurocognitive Symptoms*. It is an NIH-funded project at UT Austin that aims to characterize cognitive functioning "in a more naturalistic, unobtrusive, efficient and continuous manner".</p>
+<h2 id="2-motivation-episodic-vs-continuous-assessment">2. Motivation: episodic vs. continuous assessment</h2>
+<p>Current practice relies on <strong>episodic</strong> clinic assessments, e.g. tests at months 1, 6 and 12. The key figure of the talk compared two people:</p>
+<ul>
+<li>With three clinic snapshots, person A seems to improve and person B looks stable.</li>
+<li>With continuous data, person A is actually stable but fluctuating, and the three visits happened to land on a low, a medium and a high day. Person B is the one with a real trend.</li>
+</ul>
+<img src="../../../../img/blogs/45_seminar/1.png" alt="Episodic vs. continuous assessment" style="width:100%;">
+<p>*Slide: Edison Thomaz / UT Austin.*</p>
+<p>So sparse sampling of a fluctuating signal can give <strong>a false positive and a false negative at the same time</strong>. The argument is that assessments built into everyday life would describe a person's health more truthfully.</p>
+<h2 id="3-the-original-design-three-thrusts">3. The original design: three thrusts</h2>
+<img src="../../../../img/blogs/45_seminar/2.png" alt="TechSANS framework: three thrusts" style="width:100%;">
+<p>*Slide: Edison Thomaz / UT Austin.*</p>
+<table>
+<thead><tr><th>Thrust</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td>1. Passive data collection</td><td>Smartphone + smartwatch, no active use needed</td></tr>
+<tr><td>2. Digital biomarkers & cognitive state modelling</td><td>Features from <strong>mobility, smartphone interactions, activities of daily living (ADL), speech, sociability</strong>; feature extraction, biomarker identification, personalised risk models</td></tr>
+<tr><td>3. Visual analytics interface</td><td>Dashboards for physicians and caregivers: behavioural patterns, biomarker validation, disease forecasting</td></tr>
+</tbody></table>
+<p>Planned features included gait speed and symmetry, sedentary bouts, routine entropy, tapping/keystroke speed, ADL recognition (cooking, eating, grooming…), acoustic speech features (pauses, F0 variability, MFCC, response latency), and call/text frequency and reciprocity.</p>
+<p>A mock-up dashboard showed a patient's year in a calendar view, e.g. "45% decrease in social interactions" and "35% increase in repetitive household tasks", with a 3- and 6-month prognosis.</p>
+<img src="../../../../img/blogs/45_seminar/3.png" alt="Mock-up of the visual analytics dashboard" style="width:100%;">
+<p>*Slide: Edison Thomaz / UT Austin.*</p>
+<p>The planned study: <strong>100 participants over 1 year, stratified by cognitive function</strong>, iOS and Android apps, neuropsychological and hearing tests, self and collateral (study partner) surveys, 50+ candidate biomarkers.</p>
+<h2 id="4-ground-truth-cognitive-assessments">4. Ground truth: cognitive assessments</h2>
+<p>Protocol: <strong>NACC UDS v3 telephone battery (Form C2T)</strong> plus the Verbal Series Attention Test, given remotely by a trained speech-language pathology graduate student.</p>
+<table>
+<thead><tr><th>Instrument</th><th>Domain</th></tr></thead>
+<tbody>
+<tr><td>Craft Story 21 (immediate & delayed recall)</td><td>Episodic memory</td></tr>
+<tr><td>MoCA-Blind</td><td>Global cognition</td></tr>
+<tr><td>Number Span (forward/backward)</td><td>Working memory</td></tr>
+<tr><td>Animal Fluency</td><td>Semantic memory</td></tr>
+<tr><td>Auditory Naming Test</td><td>Language</td></tr>
+<tr><td>Verbal Series Attention Test</td><td>Attention / executive function</td></tr>
+</tbody></table>
+<p><strong>Timeline:</strong> full neuropsychological assessment + speech sample at months <strong>0, 6 and 12</strong>; health and well-being surveys and collateral feedback every 3 months; continuous passive sensing throughout. Backend in REDCap; the speech pipeline uses ASR task segmentation, speaker diarization and phoneme alignment.</p>
+<h2 id="5-the-app-as-built">5. The app as built</h2>
+<ul>
+<li>iOS app runs in the background; it captures motion, activity, gait, location, device usage, keyboard typing, communication and ambient light.</li>
+<li>The last four need <strong>Apple SensorKit</strong>, which requires Apple's research approval.</li>
+<li>The voice recorder is used <strong>only during cognitive assessments</strong>, so there is no passive everyday audio.</li>
+<li>Data upload only on Wi-Fi when charging or above 50% battery, to HIPAA-compliant AWS.</li>
+<li>Tip for other teams: without SensorKit, use standard iOS frameworks or platforms such as <strong>Avicenna</strong> and <strong>mindLAMP</strong>; the Android version was later built on <strong>Beiwe</strong>.</li>
+</ul>
+<p><strong>Analytic pipeline:</strong> passive sensing → 145–147 daily features → linked to cognitive performance with <strong>GLMMs</strong> (generalised linear mixed models) → "preliminary associations".</p>
+<h2 id="6-results">6. Results</h2>
+<h3 id="6-1-feasibility-and-adherence">6.1 Feasibility and adherence</h3>
+<ul>
+<li><strong>141 days</strong> of measures per participant on average, covering <strong>74.4%</strong> of the data inclusion period.</li>
+<li>No privacy withdrawals; one participant disabled one data stream.</li>
+<li>Coverage varied by person and modality: some participants were missing whole streams (e.g. watch-based gait, or location).</li>
+</ul>
+<img src="../../../../img/blogs/45_seminar/4.png" alt="Data coverage by modality and participant" style="width:100%;">
+<p>*Slide: Edison Thomaz / UT Austin.*</p>
+<h3 id="6-2-who-took-part-association-analysis">6.2 Who took part (association analysis)</h3>
+<ul>
+<li><strong>21 participants</strong>: 17 cognitively normal, 3 possible MCI, 1 possible dementia.</li>
+<li>Age 75.8 ± 4.9 years; <strong>17.7 ± 1.8 years of education</strong>.</li>
+<li>Daily life: 0.9 h driving, 0.6 h walking, ~50 km travelled, 29 phone unlocks, 2.6 h phone use, 5 calls / 22 texts, ~380 s of typing per day; 2,500–4,000 steps. A very <strong>car-dependent</strong> cohort.</li>
+</ul>
+<h3 id="6-3-preprocessing-choices">6.3 Preprocessing choices</h3>
+<ul>
+<li>Time zones inferred from location; travel days with time-zone changes excluded.</li>
+<li>A valid day needs ≥ 14 h of sensing between 6 a.m. and midnight.</li>
+<li>Zeros are imputed only for event streams on well-covered days, so "phone off" is not confused with "no activity".</li>
+<li><strong>Missingness as signal:</strong> app inactivity may itself reflect cognitive impairment, so it is not imputed away.</li>
+</ul>
+<h3 id="6-4-associations-with-cognition">6.4 Associations with cognition</h3>
+<img src="../../../../img/blogs/45_seminar/5.png" alt="Associations between digital features and cognitive tests" style="width:100%;">
+<p>*Slide: Edison Thomaz / UT Austin.*</p>
+<p>Worse working, episodic and semantic memory were associated with:</p>
+<ul>
+<li><strong>Typing:</strong> slower typing, more typing errors</li>
+<li><strong>Gait:</strong> slower walking, higher asymmetry, lower cadence</li>
+</ul>
+<p>This is consistent with earlier literature on gait speed and regularity, gait asymmetry in Alzheimer's disease, and keystroke timing. <strong>Take-home: motor function is a valuable behavioural domain.</strong></p>
+<h3 id="6-5-prediction-with-sequences">6.5 Prediction with sequences</h3>
+<ul>
+<li>Earlier work: multi-week aggregate features + Random Forest / XGBoost, often one modality.</li>
+<li>This work: an <strong>LSTM over 30-day sequences</strong> of daily features from six modalities.</li>
+<li>Cohort: <strong>36 participants, 12 with cognitive impairment</strong>, 3,351 sliding 30-day sequences from 5,115 unique days, first 6 months of data per person.</li>
+<li>Two tricks for small cohorts:</li>
+<li><strong>Routine-aware augmentation:</strong> synthetic sequences where a day is swapped for a behaviourally similar day.</li>
+<li><strong>Demographic personalisation:</strong> training samples reweighted toward people similar to the test participant.</li>
+<li>Result: participant-level <strong>AUPRC rose from 0.637 to 0.766</strong> (sensing + demographics).</li>
+<li>Note: age was matched (75.5 vs 75.4), but the impaired group had <strong>more</strong> education (18.2 vs 16.3 years).</li>
+</ul>
+<h2 id="7-passive-data-collection-passive-study">7. Passive data collection ≠ passive study</h2>
+<p>The most valuable part of the talk. The study is a sociotechnical system of <strong>people</strong> (participants, collaterals, staff), <strong>technology</strong> (phones, OS, networks, cloud, third-party software) and <strong>policy</strong> (IRB, App Store review). A failure anywhere means missing or corrupted data, and many "technical" failures are actually human.</p>
+<p><strong>Eleven human-centred challenges:</strong></p>
+<table>
+<thead><tr><th>Challenge</th><th>What they encountered</th></tr></thead>
+<tbody>
+<tr><td>Recruitment</td><td>Slow by usual outreach; relied on a trusted community partner and, unexpectedly, paid ads</td></tr>
+<tr><td>Remote onboarding & assessment</td><td>Less travel, but friction moved to video-call logins and permission dialogs</td></tr>
+<tr><td>Data capture & upload</td><td>Missing data could be a technical failure *or* a real behaviour change</td></tr>
+<tr><td>Travel & connectivity</td><td>Trips, cruises and home Wi-Fi habits created gaps to anticipate, not correct</td></tr>
+<tr><td>Privacy, security & trust</td><td>Some still declined; trust must be built and kept</td></tr>
+<tr><td>App install & use</td><td>iOS background requirements clashed with long-standing phone habits</td></tr>
+<tr><td>Collateral informants</td><td>A study partner per participant added a second point of failure</td></tr>
+<tr><td>Account sharing</td><td>Shared Apple IDs and iCloud sync risked mixing or losing data</td></tr>
+<tr><td>Phone change & upgrade</td><td>New devices and incompatible accessories broke continuity</td></tr>
+<tr><td>Communication</td><td>A year of repeated contact led to frustration, sometimes hostility</td></tr>
+<tr><td>Technical issues</td><td>Battery drain, discontinued tools, and a grain of rice in a charging port</td></tr>
+</tbody></table>
+<p><strong>Advice from the speaker:</strong> plan the whole pipeline up front, including privacy and security of data at rest and in transit, and tailor inclusion rules to each modality.</p>
+<h2 id="8-my-critical-notes">8. My critical notes</h2>
+<ul>
+<li><strong>Design vs. reality.</strong> Passive speech, face-to-face conversation and ADL sensing were dropped or reduced; the final findings rest mainly on typing and gait.</li>
+<li><strong>Small, highly educated sample.</strong> 21 people (only 4 impaired) and ~18 years of education limit the variation in cognition, and the "stratified by cognitive function" goal was not reached. Paid-ad recruitment likely selects tech-savvy older adults.</li>
+<li><strong>Many features, few people.</strong> About 147 features vs. 21 participants and 6 outcomes means hundreds of tests. Many features are percentiles of the same signal (e.g. cadence P5–P95), so one finding can appear many times. Some directions were counter-intuitive (e.g. fewer outgoing calls associated with better delayed recall).</li>
+<li><strong>Ground truth is still episodic.</strong> Cognitive tests at months 0, 6 and 12 match the three-snapshot design criticised in the motivating figure.</li>
+<li><strong>Missingness tension.</strong> "Missingness as signal" conflicts with inclusion rules (≥ 14 h/day, ≥ 23 of 30 days) that drop the low-coverage days that may carry that signal.</li>
+<li><strong>Demographics in the model.</strong> The impaired group being *more* educated is the opposite of the usual pattern; a model that uses demographics may partly learn this cohort-specific effect.</li>
+<li><strong>Context dependence.</strong> Mobility features from car-dependent Texas may not transfer to walking and cycling cities like Cambridge.</li>
+</ul>
+<h2 id="personal-reflections">Personal reflections</h2>
+<p>First of all, I think this research's goal is too broad to be solved by a single study, it's ambitious though.</p>
+<p>And I think probably there should be some verification test to a small group of participants to see if the digital phenotyping results are consistent with the traditional cognitive tests.</p>
+<p>As the speaker said, the dataset cannot be shared due to privacy concerns, but I think it would be very interesting to see if the model can be generalized to other cohorts, and if the model can be used to predict cognitive decline in a longitudinal study.</p>
+<p>Recently I have a colleague who has collected a large dataset of patients but finnaly found the data was wrong for some sensors. This reminds me that for this kind of research, the data quality is very important, and the data collection process should be carefully designed and monitored.</p>
+<p>I am also curious about Apple SensorKit, which is a new framework for iOS that allows developers to access sensor data from the device. And it even include gait analysis, which is very useful for this kind of research.</p>
+<h2 id="resources">Resources</h2>
+<ul>
+<li>TechSANS project website: https://techsans.ece.utexas.edu/</li>
+<li>Open-source / research sensing platforms mentioned: Beiwe, mindLAMP, Avicenna, Apple SensorKit</li>
+</ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Sai (Emily) Peng</p>
+  </footer>
+</body>
+</html>
