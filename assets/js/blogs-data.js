@@ -1,12 +1,12 @@
 window.BLOG_POSTS = [
   {
-    "title": "'TechSANS: An X-Ray of a Digital Phenotyping Study'",
+    "title": "TechSANS: An X-Ray of a Digital Phenotyping Study",
     "date": "2026-12-01",
     "categories": "keeplearning / seminars",
     "url": "2026/12/01/seminar-TechSANS-Digital-Phenotyping-2026-12-01/"
   },
   {
-    "title": "'Environmental Intelligence: from measurement to decision'",
+    "title": "Environmental Intelligence: from measurement to decision",
     "date": "2026-10-22",
     "categories": "keeplearning / seminars",
     "url": "2026/10/22/seminar-Environmental-Intelligence-2026-10-22/"
@@ -204,7 +204,7 @@ window.BLOG_POSTS = [
     "url": "2025/05/03/Miles-and-Moments-20250503/"
   },
   {
-    "title": "'Electronic skin and the future of wearable technology'",
+    "title": "Electronic skin and the future of wearable technology",
     "date": "2025-05-01",
     "categories": "keeplearning",
     "url": "2025/05/01/Electronic%20skin%20and%20the%20future%20of%20wearable%20technology/"
@@ -312,7 +312,7 @@ window.BLOG_POSTS = [
     "url": "2025/02/28/The-reason-to-write-a-blog/"
   },
   {
-    "title": "'The Toxicity of Solvents: A Closer Look at Why Most Solvents Are Harmful!'",
+    "title": "The Toxicity of Solvents: A Closer Look at Why Most Solvents Are Harmful!",
     "date": "2025-02-23",
     "categories": "articles",
     "url": "2025/02/23/The-Toxicity-of-Solvents-A-Closer-Look-at-Why-Most-Solvents-Are-Harmful/"
@@ -324,7 +324,7 @@ window.BLOG_POSTS = [
     "url": "2025/02/15/Miles-and-Moments-20250215-Kasteel%20Koude%20Keuken/"
   },
   {
-    "title": "'Valentine''s Day: A test for generating a video for my friend'",
+    "title": "Valentine''s Day: A test for generating a video for my friend",
     "date": "2025-02-14",
     "categories": "articles",
     "url": "2025/02/14/Valentine's-day/"
@@ -354,7 +354,7 @@ window.BLOG_POSTS = [
     "url": "2025/01/28/%E6%96%B0%E5%B9%B4%E5%BF%AB%E4%B9%90%EF%BC%81/"
   },
   {
-    "title": "'eWEAR Seminar: AI insights from wearable sensors_Stanford University'",
+    "title": "eWEAR Seminar: AI insights from wearable sensors_Stanford University",
     "date": "2025-01-27",
     "categories": "keeplearning / seminars",
     "url": "2025/01/27/eWEAR-Seminar-AI-insights-from-wearable-sensors-Stanford-University/"
@@ -420,7 +420,7 @@ window.BLOG_POSTS = [
     "url": "2024/12/29/Breathe-and-Allow-Things-to-Pass/"
   },
   {
-    "title": "'Regulating Emotions: Invasive or Non-invasive?'",
+    "title": "Regulating Emotions: Invasive or Non-invasive?",
     "date": "2024-12-28",
     "categories": "articles",
     "url": "2024/12/28/Regulating-Emotions-Invasive-or-Non-invasive/"

@@ -8,48 +8,6 @@ categories:
   - Education
 disqusId: education-20250626
 toc: true
-widgets:
-  - position: left
-    type: profile
-    author: Sai (Emily) Peng
-    author_title: Researcher
-    location: Bruges, Belgium
-    avatar: /img/avatar.png
-    avatar_rounded: true
-    follow_link: https://github.com/EmilyPeng2017
-    social_links:
-      Github:
-        icon: fab fa-github
-        url: https://github.com/EmilyPeng2017
-      Email:
-        icon: fas fa-envelope
-        url: mailto:emily.peng0627@gmail.com
-      LinkedIn:
-        icon: fab fa-linkedin
-        url: https://www.linkedin.com/in/sai-emily-peng/
-      ResearchGate:
-        icon: fab fa-researchgate
-        url: https://www.researchgate.net/profile/Sai-Peng
-      GoogleScholar:
-        icon: fab fa-google
-        url: https://scholar.google.com/citations?user=I-YA-aMAAAAJ&hl=en
-  - position: left
-    type: toc
-    index: true
-    collapsed: true
-    depth: 3
-  - position: left
-    type: adsense
-    client_id: ca-pub-7343226584296928
-    slot_id: 7682375470
-  - position: left
-    type: recent_posts
-  - position: left
-    type: archives
-  - position: left
-    type: tags
-    order_by: name
-    show_count: true
 date: 2025-06-26 23:58:07
 ---
 Today I went to Leuven to do SEM characterization. Since I needed to put my samples into a vacuum chamber, I was told it would be best to leave them inside for a whole day. But because of the long distance, I decided to go very early and finish everything in one day. I was surprised to find that it’s even possible to book night or weekend sessions for the SEM. Somehow, this is exactly what I expect from a good research institute or university — flexible access that respects how research really works.

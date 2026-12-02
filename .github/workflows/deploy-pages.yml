@@ -32,6 +32,8 @@ jobs:
           rm -rf node_modules
           rm -rf public
           rm -rf source
+          rm -rf source-archive
+          rm -rf tools
           rm -rf scaffolds
           rm -rf themes
           rm -f package.json

@@ -14,3 +14,4 @@ _config.icarus.yml
 _config.landscape.yml
 package.json
 package_lock.json
+_private/
