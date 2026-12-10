@@ -45,18 +45,23 @@ function parseFrontMatter(content) {
     const keyMatch = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
     if (keyMatch) {
       currentKey = keyMatch[1];
-      const value = keyMatch[2].trim();
+      const value = unquote(keyMatch[2].trim());
       meta[currentKey] = value || [];
       continue;
     }
     const listMatch = line.match(/^\s*-\s+(.*)$/);
     if (listMatch && currentKey) {
       if (!Array.isArray(meta[currentKey])) meta[currentKey] = [];
-      meta[currentKey].push(listMatch[1].trim());
+      meta[currentKey].push(unquote(listMatch[1].trim()));
     }
   }
 
   return { meta, body: content.slice(end + 4).trim() };
+}
+
+function unquote(text) {
+  const m = text.match(/^(['"])(.*)\1$/);
+  return m ? m[2].replace(/''/g, "'") : text;
 }
 
 function normalizeList(value) {

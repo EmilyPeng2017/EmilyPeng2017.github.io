@@ -1,15 +1,15 @@
 window.BLOG_POSTS = [
   {
-    "title": "TechSANS: An X-Ray of a Digital Phenotyping Study",
-    "date": "2026-12-01",
-    "categories": "keeplearning / seminars",
-    "url": "2026/12/01/seminar-TechSANS-Digital-Phenotyping-2026-12-01/"
-  },
-  {
     "title": "Environmental Intelligence: from measurement to decision",
     "date": "2026-10-22",
     "categories": "keeplearning / seminars",
     "url": "2026/10/22/seminar-Environmental-Intelligence-2026-10-22/"
+  },
+  {
+    "title": "TechSANS: An X-Ray of a Digital Phenotyping Study",
+    "date": "2026-12-01",
+    "categories": "keeplearning / seminars",
+    "url": "2026/12/01/seminar-TechSANS-Digital-Phenotyping-2026-12-01/"
   },
   {
     "title": "Debugging STM32WB BLE: FUS, the state machine, and a 5-second timeout",
