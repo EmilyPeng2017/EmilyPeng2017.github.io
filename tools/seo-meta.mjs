@@ -61,7 +61,7 @@ for (const file of findPosts()) {
   const raw = fs.readFileSync(file, "utf8");
   const bom = raw.startsWith("\uFEFF") ? "\uFEFF" : "";
   const html = raw.slice(bom.length);
-  const body = html.slice(html.search(/<\/head>/i));
+  const body = mainArticle(html.slice(html.search(/<\/head>/i)));
   const title = postTitle(html);
   const description = firstParagraph(body) || `${title}: a blog post by ${NAME}.`;
   const image = firstImage(body, url);
@@ -137,6 +137,15 @@ function applyMeta(html, meta) {
   ].filter(Boolean);
 
   return `${head.replace(/\s*$/, "")}\n  <!-- seo:start -->\n  ${tags.join("\n  ")}\n  <!-- seo:end -->\n${rest}`;
+}
+
+// Just the post itself: from the first <article> to its </article>, so pictures
+// and text from the old theme's sidebar ("Recents" etc.) are never picked up.
+function mainArticle(body) {
+  const start = body.search(/<article/i);
+  if (start === -1) return body;
+  const end = body.indexOf("</article>", start);
+  return body.slice(start, end === -1 ? undefined : end);
 }
 
 function postTitle(html) {

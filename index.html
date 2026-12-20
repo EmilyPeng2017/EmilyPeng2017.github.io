@@ -272,40 +272,45 @@
       gap: 1.5rem;
     }
     .news-roll {
-      --roll-distance: 0px;
       max-height: 520px;
-      overflow: hidden;
+      overflow-y: auto;
       position: relative;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 2rem), transparent);
+      mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 2rem), transparent);
+      padding-top: 0.5rem;
     }
-    .news-roll::before,
-    .news-roll::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2rem;
-      pointer-events: none;
-      z-index: 2;
+    .news-roll::-webkit-scrollbar {
+      display: none;
     }
-    .news-roll::before {
-      top: 0;
-      background: linear-gradient(#ffffff, rgba(255,255,255,0));
+    .news-roll-track > .news-groups + .news-groups {
+      margin-top: 1.5rem;
     }
-    .news-roll::after {
-      bottom: 0;
-      background: linear-gradient(rgba(255,255,255,0), #ffffff);
+
+    /* Year buttons above the news */
+    .news-years {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
-    .news-roll-track {
-      animation: newsRoll 34s linear infinite;
-      will-change: transform;
+    .news-year-btn {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1f6e8c;
+      background: #eef3f6;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
     }
-    .news-roll:hover .news-roll-track,
-    .news-roll:focus-within .news-roll-track {
-      animation-play-state: paused;
+    .news-year-btn:hover {
+      border-color: #c9dde6;
     }
-    @keyframes newsRoll {
-      from { transform: translateY(0); }
-      to { transform: translateY(calc(-1 * var(--roll-distance))); }
+    .news-year-btn.is-active {
+      background: #1f6e8c;
+      color: #ffffff;
     }
     .news-group {
       border-left: 3px solid #1f6e8c;
@@ -437,10 +442,42 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .news-roll-track {
-        animation: none;
-      }
+    /* Hobbies */
+    .hobbies {
+      margin-top: 1.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed #e3e9ed;
+    }
+    .hobbies h3 {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #1f3b4a;
+      margin-bottom: 0.4rem;
+    }
+    .hobbies p {
+      margin-bottom: 0.8rem;
+    }
+    .hobby-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .hobby-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #f6f3ee;
+      padding: 0.4rem 0.95rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #5a4632;
+    }
+    .hobby-list li span {
+      font-size: 1.05rem;
+      line-height: 1;
     }
   </style>
   <!-- seo:start -->
@@ -509,6 +546,18 @@
         portfolio, a publication record, and a notebook for writing about research, reading,
         learning, and life.
       </p>
+      <div class="hobbies">
+        <h3>Beyond Research</h3>
+        <p>When I'm not doing research, you'll probably find me doing one of these:</p>
+        <ul class="hobby-list">
+          <li><span aria-hidden="true">🎶</span>Playing the ukulele</li>
+          <li><span aria-hidden="true">⚫</span>Playing Go</li>
+          <li><span aria-hidden="true">🌱</span>Gardening</li>
+          <li><span aria-hidden="true">🍳</span>Cooking</li>
+          <li><span aria-hidden="true">✏️</span>Designing interesting things</li>
+          <li><span aria-hidden="true">🧭</span>Exploring new things</li>
+        </ul>
+      </div>
     </section>
 
     <!-- Experience & Research Topics (grid) -->
@@ -591,8 +640,9 @@
     <section class="card section news-section">
       <div class="section-header">
         <h2>News</h2>
+        <nav class="news-years" aria-label="Jump to a year's news"></nav>
       </div>
-      <div class="news-roll" aria-label="Automatically scrolling news">
+      <div class="news-roll" tabindex="0" aria-label="News, scrolling automatically. Hover or use the year buttons to stop it.">
         <div class="news-roll-track">
       <div class="news-groups">
         <div class="news-group">
@@ -617,7 +667,6 @@
           </ul>
         </div>
 
-        <div class="news-groups">
         <div class="news-group">
           <div class="news-year">2025</div>
           <ul class="news-list">
@@ -667,7 +716,6 @@
             </li>
           </ul>
         </div>
-      </div>
         </div>
       </div>
       </div>
@@ -719,34 +767,101 @@
       }
     });
 
-    // Auto-roll the news list only when there is enough content to scroll.
+    // News: scrolls slowly on its own; the year buttons jump to that year.
     const newsRoll = document.querySelector('.news-roll');
     const newsTrack = document.querySelector('.news-roll-track');
+    const yearNav = document.querySelector('.news-years');
+    const original = newsTrack && newsTrack.querySelector('.news-groups');
+    if (!newsRoll || !original) return;
 
-    if (newsRoll && newsTrack && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      const updateNewsRoll = () => {
-        const originalCopy = newsTrack.querySelector('.news-groups:not([aria-hidden="true"])');
-        const duplicateCopy = newsTrack.querySelector('.news-groups[aria-hidden="true"]');
+    const SPEED = 18;          // pixels per second
+    const PAUSE_AFTER = 8000;  // ms to wait after a click or manual scroll
+    const autoRoll = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    let clone = null;
+    let loop = 0;              // height of one copy of the news, 0 = no looping
+    let pos = 0;
+    let pausedUntil = 0;
+    let hovering = false;
 
-        if (duplicateCopy) {
-          duplicateCopy.remove();
-        }
+    // Year buttons, built from the years in the news list.
+    const buttons = [];
+    original.querySelectorAll('.news-group').forEach((group) => {
+      const label = group.querySelector('.news-year');
+      if (!label || !yearNav) return;
+      const year = label.textContent.trim();
+      group.dataset.year = year;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'news-year-btn';
+      button.textContent = year;
+      button.addEventListener('click', () => {
+        pausedUntil = Date.now() + PAUSE_AFTER;
+        const top = newsRoll.scrollTop + group.getBoundingClientRect().top - newsRoll.getBoundingClientRect().top - 8;
+        newsRoll.scrollTo({ top: Math.max(0, top), behavior: autoRoll ? 'smooth' : 'auto' });
+        setActive(year);
+      });
+      yearNav.appendChild(button);
+      buttons.push(button);
+    });
 
-        if (!originalCopy || originalCopy.scrollHeight <= newsRoll.clientHeight) {
-          newsTrack.style.animation = 'none';
-          return;
-        }
-
-        const clone = originalCopy.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        newsTrack.appendChild(clone);
-        newsTrack.style.setProperty('--roll-distance', `${originalCopy.offsetHeight + 24}px`);
-        newsTrack.style.animation = '';
-      };
-
-      updateNewsRoll();
-      window.addEventListener('resize', updateNewsRoll);
+    function setActive(year) {
+      buttons.forEach((b) => b.classList.toggle('is-active', b.textContent === year));
     }
+
+    function currentYear() {
+      const rollTop = newsRoll.getBoundingClientRect().top + 40;
+      let year = null;
+      newsTrack.querySelectorAll('.news-group[data-year]').forEach((group) => {
+        if (group.getBoundingClientRect().top <= rollTop) year = group.dataset.year;
+      });
+      return year || (buttons[0] && buttons[0].textContent);
+    }
+
+    function setup() {
+      if (clone) clone.remove();
+      clone = null;
+      loop = 0;
+      if (!autoRoll || original.scrollHeight <= newsRoll.clientHeight) return;
+      // A second copy underneath lets the list loop without a jump.
+      clone = original.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.inert = true;
+      newsTrack.appendChild(clone);
+      loop = clone.offsetTop - original.offsetTop;
+      pos = newsRoll.scrollTop;
+    }
+
+    const pauseForUser = () => { pausedUntil = Date.now() + PAUSE_AFTER; };
+    newsRoll.addEventListener('mouseenter', () => { hovering = true; });
+    newsRoll.addEventListener('mouseleave', () => { hovering = false; });
+    newsRoll.addEventListener('focusin', () => { hovering = true; });
+    newsRoll.addEventListener('focusout', () => { hovering = false; });
+    ['wheel', 'touchstart', 'keydown'].forEach((type) =>
+      newsRoll.addEventListener(type, pauseForUser, { passive: true }));
+    newsRoll.addEventListener('scroll', () => {
+      if (loop && newsRoll.scrollTop >= loop) newsRoll.scrollTop -= loop;
+      setActive(currentYear());
+    }, { passive: true });
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (loop && !hovering && Date.now() > pausedUntil) {
+        if (Math.abs(newsRoll.scrollTop - pos) > 2) pos = newsRoll.scrollTop; // the user moved it
+        pos += SPEED * dt;
+        if (pos >= loop) pos -= loop;
+        newsRoll.scrollTop = pos;
+      } else {
+        pos = newsRoll.scrollTop;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    setup();
+    setActive(currentYear());
+    window.addEventListener('resize', setup);
+    requestAnimationFrame(frame);
   })();
 </script>
 

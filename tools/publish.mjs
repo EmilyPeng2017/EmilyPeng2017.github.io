@@ -35,10 +35,29 @@ for (const name of skipped) {
   console.log(`  To regenerate it anyway (its page will switch to the new layout): publish.bat ${name}`);
 }
 
+const runNode = (script) =>
+  execFileSync(process.execPath, [path.join("tools", script)], { stdio: "inherit", cwd: root });
+
+const makeThumbs = () => {
+  // Optional: needs Python with Pillow (pip install pillow). Without it, the blog
+  // list simply shows the full-size picture for new posts.
+  for (const python of ["py", "python", "python3"]) {
+    try {
+      execFileSync(python, [path.join("tools", "make-thumbs.py")], { stdio: "inherit", cwd: root });
+      return;
+    } catch {
+      // try the next name
+    }
+  }
+  console.log("(Skipped thumbnails: Python with Pillow not found. The list will use full-size pictures.)");
+};
+
 const refreshSite = () => {
-  // Rebuild the static post list on blogs.html and the description/share tags on every page.
-  execFileSync(process.execPath, [path.join("tools", "build-blog-index.mjs")], { stdio: "inherit", cwd: root });
-  execFileSync(process.execPath, [path.join("tools", "seo-meta.mjs")], { stdio: "inherit", cwd: root });
+  // Description/share tags on every page, then the static post list with pictures on blogs.html.
+  runNode("seo-meta.mjs");
+  runNode("build-blog-index.mjs");
+  makeThumbs();
+  runNode("build-blog-index.mjs");
 };
 
 if (todo.length === 0) {

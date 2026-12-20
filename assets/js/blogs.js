@@ -117,12 +117,15 @@ function renderFallback(container, timeline, counter) {
     if (month !== "unknown" && !seen.has(month)) { seen.add(month); id = `month-${month}`; }
     const category = String(post.categories || "").split("/")[0].trim() || "other";
     const chip = post.categories ? `<span class="meta-chip">${escapeHtml(post.categories)}</span>` : "";
+    const picture = post.thumb
+      ? `<img src="${escapeHtml(post.thumb)}" alt="" loading="lazy" decoding="async">`
+      : `<span class="post-thumb-icon">${escapeHtml(post.icon || "✏️")}</span>`;
     return `
       <article class="publication" id="${escapeHtml(id)}" data-month="${escapeHtml(month)}" data-category="${escapeHtml(category)}">
-        <div class="pub-cover">${escapeHtml(post.date)}</div>
-        <div>
+        <a class="post-thumb${post.thumb ? "" : " post-thumb--empty"}" href="${escapeHtml(post.url)}" tabindex="-1" aria-hidden="true">${picture}</a>
+        <div class="post-info">
           <h3><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h3>
-          <div class="archive-meta">${chip}</div>
+          <div class="archive-meta"><span class="meta-chip meta-date">${escapeHtml(post.date)}</span>${chip}</div>
         </div>
       </article>`;
   }).join("");

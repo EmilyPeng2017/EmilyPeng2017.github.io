@@ -291,6 +291,53 @@
       padding: 0.2rem 0.55rem;
     }
 
+    /* Post pictures */
+    .post-thumb {
+      flex: 0 0 132px;
+      width: 132px;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #eef3f6;
+      display: block;
+      align-self: flex-start;
+    }
+    .post-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .publication:hover .post-thumb img {
+      transform: scale(1.04);
+    }
+    .post-thumb--empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e3eef3, #f4f8fa);
+      text-decoration: none;
+    }
+    .publication[data-category="life"] .post-thumb--empty { background: linear-gradient(135deg, #dcefe2, #f3faf5); }
+    .publication[data-category="keeplearning"] .post-thumb--empty { background: linear-gradient(135deg, #dbe9f3, #f2f7fb); }
+    .publication[data-category="articles"] .post-thumb--empty { background: linear-gradient(135deg, #f6e6d6, #fcf6f0); }
+    .publication[data-category="readings"] .post-thumb--empty { background: linear-gradient(135deg, #e8e1f3, #f7f4fb); }
+    .post-thumb-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+    .post-info {
+      flex: 1;
+      min-width: 0;
+      align-self: center;
+    }
+    .meta-date {
+      font-family: 'Source Code Pro', monospace;
+      color: #1f6e8c;
+      background: #eef3f6;
+    }
+
     .publication[hidden] {
       display: none;
     }
@@ -378,9 +425,12 @@
         max-height: 230px;
         overflow: auto;
       }
-      .publication {
-        flex-direction: column;
-        gap: 0.6rem;
+      .post-thumb {
+        flex-basis: 96px;
+        width: 96px;
+      }
+      .publication h3 a {
+        font-size: 0.95rem;
       }
       .pub-cover {
         flex: none;
@@ -469,500 +519,500 @@
         </div>
         <div id="blog-list"><!-- BLOG-LIST:START -->
         <article class="publication" id="month-2026-12" data-month="2026-12" data-category="keeplearning">
-          <div class="pub-cover">2026-12-01</div>
-          <div>
+          <a class="post-thumb" href="2026/12/01/seminar-TechSANS-Digital-Phenotyping-2026-12-01/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/a743533ff5aa.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2026/12/01/seminar-TechSANS-Digital-Phenotyping-2026-12-01/">TechSANS: An X-Ray of a Digital Phenotyping Study</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2026-12-01</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="month-2026-10" data-month="2026-10" data-category="keeplearning">
-          <div class="pub-cover">2026-10-22</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2026/10/22/seminar-Environmental-Intelligence-2026-10-22/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🌍</span></a>
+          <div class="post-info">
             <h3><a href="2026/10/22/seminar-Environmental-Intelligence-2026-10-22/">Environmental Intelligence: from measurement to decision</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2026-10-22</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="month-2026-09" data-month="2026-09" data-category="keeplearning">
-          <div class="pub-cover">2026-09-23</div>
-          <div>
+          <a class="post-thumb" href="2026/09/23/Debugging-STM32WB-BLE-FUS-the-state-machine-and-a-5-second-timeout/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/1a263d38c9f8.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2026/09/23/Debugging-STM32WB-BLE-FUS-the-state-machine-and-a-5-second-timeout/">Debugging STM32WB BLE: FUS, the state machine, and a 5-second timeout</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / embedded</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2026-09-23</span><span class="meta-chip">keeplearning / embedded</span></div>
           </div>
         </article>
         <article class="publication" id="month-2026-05" data-month="2026-05" data-category="keeplearning">
-          <div class="pub-cover">2026-05-26</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2026/05/26/Seminar-Notes-2026-05-26/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🤖</span></a>
+          <div class="post-info">
             <h3><a href="2026/05/26/Seminar-Notes-2026-05-26/">Seminar: AI-Assisted Software Development (Delaware)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2026-05-26</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="post-2026-05-13-paper-reading-notes-prof-cecilia-mascolo-lab" data-month="2026-05" data-category="readings">
-          <div class="pub-cover">2026-05-13</div>
-          <div>
+          <a class="post-thumb" href="2026/05/13/Prof-Cecilia-Mascolo-Lab-Paper-Reading-Notes/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/3f7a5538e958.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2026/05/13/Prof-Cecilia-Mascolo-Lab-Paper-Reading-Notes/">Paper Reading Notes — Prof. Cecilia Mascolo Lab</a></h3>
-            <div class="archive-meta"><span class="meta-chip">readings / paper_notes</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2026-05-13</span><span class="meta-chip">readings / paper_notes</span></div>
           </div>
         </article>
         <article class="publication" id="month-2026-04" data-month="2026-04" data-category="keeplearning">
-          <div class="pub-cover">2026-04-27</div>
-          <div>
+          <a class="post-thumb" href="2026/04/27/seminor-stanford_ConstantineSideris/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/0adc3bbbaac6.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2026/04/27/seminor-stanford_ConstantineSideris/">Seminar: CMOS Integrated Circuits (Stanford)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2026-04-27</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-09" data-month="2025-09" data-category="keeplearning">
-          <div class="pub-cover">2025-09-08</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/09/08/seminor-september/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🤯</span></a>
+          <div class="post-info">
             <h3><a href="2025/09/08/seminor-september/">Seminar: A Seminar I Couldn&#39;t Understand</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-09-08</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-08" data-month="2025-08" data-category="life">
-          <div class="pub-cover">2025-08-30</div>
-          <div>
+          <a class="post-thumb" href="2025/08/30/Miles-and-Moments-20250830/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/05f1d0cc6ed3.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/08/30/Miles-and-Moments-20250830/">Miles and Moments: 30 Aug</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-08-30</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-08-26" data-month="2025-08" data-category="readings">
-          <div class="pub-cover">2025-08-26</div>
-          <div>
+          <a class="post-thumb" href="2025/08/26/%E6%B1%9F%E5%B0%8F%E6%B6%93%E5%AD%A6%E6%9C%AF%E8%87%AA%E4%BC%A0/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/549e849f251a.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/08/26/%E6%B1%9F%E5%B0%8F%E6%B6%93%E5%AD%A6%E6%9C%AF%E8%87%AA%E4%BC%A0/">读书笔记｜江小涓学术自传</a></h3>
-            <div class="archive-meta"><span class="meta-chip">readings / book_notes</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-08-26</span><span class="meta-chip">readings / book_notes</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-08-23-fireworks-in-knokke" data-month="2025-08" data-category="articles">
-          <div class="pub-cover">2025-08-23</div>
-          <div>
+          <a class="post-thumb" href="2025/08/23/fireworks/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/91c71323799e.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/08/23/fireworks/">Fireworks in Knokke</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-08-23</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-08-18-seminar-siddharth-krishnan-stanford" data-month="2025-08" data-category="keeplearning">
-          <div class="pub-cover">2025-08-18</div>
-          <div>
+          <a class="post-thumb" href="2025/08/18/seminor-stanford_Siddharth/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/0adc3bbbaac6.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/08/18/seminor-stanford_Siddharth/">Seminar: Siddharth Krishnan (Stanford)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-08-18</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-08-16-miles-and-moments-16-aug" data-month="2025-08" data-category="life">
-          <div class="pub-cover">2025-08-16</div>
-          <div>
+          <a class="post-thumb" href="2025/08/16/Miles-and-Moments-20250816/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/9eb591ac7433.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/08/16/Miles-and-Moments-20250816/">Miles and Moments: 16 Aug</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-08-16</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-08-09-miles-and-moments-say-hi-to-passerby" data-month="2025-08" data-category="life">
-          <div class="pub-cover">2025-08-09</div>
-          <div>
+          <a class="post-thumb" href="2025/08/09/Miles-and-Moments-20250809/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/c97749b3f6d7.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/08/09/Miles-and-Moments-20250809/">Miles and Moments: Say Hi to Passerby</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-08-09</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-07" data-month="2025-07" data-category="life">
-          <div class="pub-cover">2025-07-26</div>
-          <div>
+          <a class="post-thumb" href="2025/07/26/Miles-and-Moments-20250726/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/b3283ee720d7.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/07/26/Miles-and-Moments-20250726/">Miles and Moments: Lovely Moment in Cambridge</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-26</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-07-24-seminar-xuanhe-zhao-mit" data-month="2025-07" data-category="keeplearning">
-          <div class="pub-cover">2025-07-24</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/07/24/seminor-MIT-XuanheZhao/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🧪</span></a>
+          <div class="post-info">
             <h3><a href="2025/07/24/seminor-MIT-XuanheZhao/">Seminar: Xuanhe Zhao (MIT)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-24</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-07-23" data-month="2025-07" data-category="readings">
-          <div class="pub-cover">2025-07-23</div>
-          <div>
+          <a class="post-thumb" href="2025/07/23/%E4%BA%BA%E7%94%9F%E6%8A%A4%E5%9F%8E%E6%B2%B3/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/20f059602a5d.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/07/23/%E4%BA%BA%E7%94%9F%E6%8A%A4%E5%9F%8E%E6%B2%B3/">读书笔记｜人生护城河</a></h3>
-            <div class="archive-meta"><span class="meta-chip">readings / book_notes</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-23</span><span class="meta-chip">readings / book_notes</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-07-20-your-story-my-words" data-month="2025-07" data-category="life">
-          <div class="pub-cover">2025-07-20</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/07/20/yourStory/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🗺️</span></a>
+          <div class="post-info">
             <h3><a href="2025/07/20/yourStory/">Your Story, My Words</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / knowTheWorld / index</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-20</span><span class="meta-chip">life / knowTheWorld / index</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-07-12" data-month="2025-07" data-category="readings">
-          <div class="pub-cover">2025-07-12</div>
-          <div>
+          <a class="post-thumb" href="2025/07/12/%E6%9C%88%E4%BA%AE%E7%85%A7%E5%9C%A8%E9%98%BF%E5%A7%86%E6%B2%B3%E4%B8%8A-%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/42876e48f7f4.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/07/12/%E6%9C%88%E4%BA%AE%E7%85%A7%E5%9C%A8%E9%98%BF%E5%A7%86%E6%B2%B3%E4%B8%8A-%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记｜月亮照在阿姆河上</a></h3>
-            <div class="archive-meta"><span class="meta-chip">readings / book_notes</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-12</span><span class="meta-chip">readings / book_notes</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-07-07-teamwork-makes-dream-work" data-month="2025-07" data-category="life">
-          <div class="pub-cover">2025-07-07</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/07/07/teamwork/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🤝</span></a>
+          <div class="post-info">
             <h3><a href="2025/07/07/teamwork/">Teamwork makes dream work!</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / Education</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-07</span><span class="meta-chip">life / Education</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-07-05-miles-and-moments-5-jul" data-month="2025-07" data-category="life">
-          <div class="pub-cover">2025-07-05</div>
-          <div>
+          <a class="post-thumb" href="2025/07/05/Miles-and-Moments-20250705/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/29e6dd907391.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/07/05/Miles-and-Moments-20250705/">Miles and Moments: 5 Jul</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-05</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-07-04-a-special-lunch-with-a-retired-teacher" data-month="2025-07" data-category="life">
-          <div class="pub-cover">2025-07-04</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/07/04/visitofJan/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🍽️</span></a>
+          <div class="post-info">
             <h3><a href="2025/07/04/visitofJan/">A Special Lunch with a Retired Teacher</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / Education</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-07-04</span><span class="meta-chip">life / Education</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-06" data-month="2025-06" data-category="life">
-          <div class="pub-cover">2025-06-27</div>
-          <div>
+          <a class="post-thumb" href="2025/06/27/Miles-and-Moments-20250627/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/4a73591b4dca.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/06/27/Miles-and-Moments-20250627/">Miles and Moments: 27 Jun</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-06-27</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-06-26-a-special-day-in-leuven" data-month="2025-06" data-category="life">
-          <div class="pub-cover">2025-06-26</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/06/26/knowWhereYouAre/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🔬</span></a>
+          <div class="post-info">
             <h3><a href="2025/06/26/knowWhereYouAre/">A Special Day in Leuven</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / Education</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-06-26</span><span class="meta-chip">life / Education</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-06-24-chemistry-experiments-as-meditation" data-month="2025-06" data-category="life">
-          <div class="pub-cover">2025-06-24</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/06/24/meditation/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">⚗️</span></a>
+          <div class="post-info">
             <h3><a href="2025/06/24/meditation/">Chemistry experiments as meditation</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / Education</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-06-24</span><span class="meta-chip">life / Education</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-06-17-miles-and-moments-17-jun" data-month="2025-06" data-category="life">
-          <div class="pub-cover">2025-06-17</div>
-          <div>
+          <a class="post-thumb" href="2025/06/17/Miles-and-Moments-20250617/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/60e76d9bcbe8.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/06/17/Miles-and-Moments-20250617/">Miles and Moments: 17 Jun</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-06-17</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-06-07-miles-and-moments-7-jun" data-month="2025-06" data-category="life">
-          <div class="pub-cover">2025-06-07</div>
-          <div>
+          <a class="post-thumb" href="2025/06/07/Miles-and-Moments-20250607/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/31dbffedecaa.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/06/07/Miles-and-Moments-20250607/">Miles and Moments: 7 Jun</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-06-07</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-06-02-seminar-sleep-wearables-stanford-ewear" data-month="2025-06" data-category="keeplearning">
-          <div class="pub-cover">2025-06-02</div>
-          <div>
+          <a class="post-thumb" href="2025/06/02/seminor-sleep/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/988ef1b8f283.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/06/02/seminor-sleep/">Seminar: Sleep Wearables (Stanford eWEAR)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-06-02</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-05" data-month="2025-05" data-category="articles">
-          <div class="pub-cover">2025-05-31</div>
-          <div>
+          <a class="post-thumb" href="2025/05/31/4_nonlinear/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/074f97e94be2.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/05/31/4_nonlinear/">Literature Review #4: A Linear Flexible Graphene Pressure Sensor</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles / literatureReview</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-31</span><span class="meta-chip">articles / literatureReview</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-05-26-miles-and-moments-26-may" data-month="2025-05" data-category="life">
-          <div class="pub-cover">2025-05-26</div>
-          <div>
+          <a class="post-thumb" href="2025/05/26/Miles-and-Moments-20250526/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/d4c80d60a345.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/05/26/Miles-and-Moments-20250526/">Miles and Moments: 26 May</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-26</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-05-25-literature-review-3-shape-programmable-lamellar-aerogel-pressure-sensing" data-month="2025-05" data-category="articles">
-          <div class="pub-cover">2025-05-25</div>
-          <div>
+          <a class="post-thumb" href="2025/05/25/3_shape%20programmable/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/2cd8f4957d04.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/05/25/3_shape%20programmable/">Literature Review #3: Shape-Programmable Lamellar Aerogel Pressure Sensing</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles / literatureReview</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-25</span><span class="meta-chip">articles / literatureReview</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-05-20-what-is-a-good-student" data-month="2025-05" data-category="life">
-          <div class="pub-cover">2025-05-20</div>
-          <div>
+          <a class="post-thumb" href="2025/05/20/what%20is%20a%20good%20student/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/a456a175da02.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/05/20/what%20is%20a%20good%20student/">What is a good student?</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / Education</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-20</span><span class="meta-chip">life / Education</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-05-07-go-to-battle-as-to-a-celebration" data-month="2025-05" data-category="readings">
-          <div class="pub-cover">2025-05-07</div>
-          <div>
+          <a class="post-thumb" href="2025/05/07/how%20to%20face%20the%20greatest%20challenge/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/3c5a9bfd1454.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/05/07/how%20to%20face%20the%20greatest%20challenge/">Go to battle as to a celebration</a></h3>
-            <div class="archive-meta"><span class="meta-chip">readings / morning_flowers</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-07</span><span class="meta-chip">readings / morning_flowers</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-05-06-seminar-multiscale-biofabrication-towards-system-engineering-biology-prof-olli-ikkala" data-month="2025-05" data-category="keeplearning">
-          <div class="pub-cover">2025-05-06</div>
-          <div>
+          <a class="post-thumb" href="2025/05/06/seminor-Professor%20Olli%20Ikkala/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/4aff13ae3c8d.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/05/06/seminor-Professor%20Olli%20Ikkala/">Seminar: Multiscale Biofabrication Towards System ‘Engineering’ Biology (Prof. Olli Ikkala)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-06</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-05-03-miles-and-moments-3-may" data-month="2025-05" data-category="life">
-          <div class="pub-cover">2025-05-03</div>
-          <div>
+          <a class="post-thumb" href="2025/05/03/Miles-and-Moments-20250503/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/6f65eb474464.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/05/03/Miles-and-Moments-20250503/">Miles and Moments: 3 May</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-03</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-05-01-electronic-skin-and-the-future-of-wearable-technology" data-month="2025-05" data-category="keeplearning">
-          <div class="pub-cover">2025-05-01</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/05/01/Electronic%20skin%20and%20the%20future%20of%20wearable%20technology/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🩹</span></a>
+          <div class="post-info">
             <h3><a href="2025/05/01/Electronic%20skin%20and%20the%20future%20of%20wearable%20technology/">Electronic skin and the future of wearable technology</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-05-01</span><span class="meta-chip">keeplearning</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-04" data-month="2025-04" data-category="life">
-          <div class="pub-cover">2025-04-26</div>
-          <div>
+          <a class="post-thumb" href="2025/04/26/Miles-and-Moments-20250426/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/fcd071d03138.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/04/26/Miles-and-Moments-20250426/">Miles and Moments: 26 Apr</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-26</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-04-25-seminar-material-research-for-wearable-and-implantable-devices-stanford" data-month="2025-04" data-category="keeplearning">
-          <div class="pub-cover">2025-04-25</div>
-          <div>
+          <a class="post-thumb" href="2025/04/25/Seminar-Material%20research%20for%20wearables%20and%20implantable%20devices/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/51db2e33f2ab.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/04/25/Seminar-Material%20research%20for%20wearables%20and%20implantable%20devices/">Seminar: Material Research for Wearable and Implantable Devices (Stanford)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-25</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-04-24-from-lab-to-launch-bridging-the-gap-between-science-and-entrepreneurship" data-month="2025-04" data-category="articles">
-          <div class="pub-cover">2025-04-24</div>
-          <div>
+          <a class="post-thumb" href="2025/04/24/Thoughts-after-the-event-from-lab-to-launch/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/fcba926f3e54.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/04/24/Thoughts-after-the-event-from-lab-to-launch/">From Lab to Launch: Bridging the Gap Between Science and Entrepreneurship</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-24</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-04-21-the-eagerness-to-help-can-be-selfish" data-month="2025-04" data-category="life">
-          <div class="pub-cover">2025-04-21</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/04/21/The-eager-to-help-others-is-called-selfish/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🤲</span></a>
+          <div class="post-info">
             <h3><a href="2025/04/21/The-eager-to-help-others-is-called-selfish/">The Eagerness to Help Can Be Selfish</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / knowMyself</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-21</span><span class="meta-chip">life / knowMyself</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-04-19-literature-review-2-a-wireless-self-powered-smart-insole-for-gait-monitoring" data-month="2025-04" data-category="articles">
-          <div class="pub-cover">2025-04-19</div>
-          <div>
+          <a class="post-thumb" href="2025/04/19/2_A%20wireless%20self-powered%20smart%20insole%20for%20gait%20monitoring%20and%20recognition%20via%20nonlinear%20synergistic%20pressure%20sensing/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/ae173ba0c7c0.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/04/19/2_A%20wireless%20self-powered%20smart%20insole%20for%20gait%20monitoring%20and%20recognition%20via%20nonlinear%20synergistic%20pressure%20sensing/">Literature Review #2: A Wireless, Self-Powered Smart Insole for Gait Monitoring</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles / literatureReview</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-19</span><span class="meta-chip">articles / literatureReview</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-04-12-miles-and-moments-12-apr" data-month="2025-04" data-category="life">
-          <div class="pub-cover">2025-04-12</div>
-          <div>
+          <a class="post-thumb" href="2025/04/12/Miles-and-Moments-20250412/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/0156db43e8e9.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/04/12/Miles-and-Moments-20250412/">Miles and Moments: 12 Apr</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-12</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-04-10-workshop-functional-additive-manufacturing-in-2d-3d-novel-inks-and-laser-patterning" data-month="2025-04" data-category="keeplearning">
-          <div class="pub-cover">2025-04-10</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/04/10/Workshop-Functional%20additive%20manufacturing%20in%202D%20%26%203D%2C%20novel%20inks%2C%20and%20LASER%20based%20patterning%20technologies/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🖨️</span></a>
+          <div class="post-info">
             <h3><a href="2025/04/10/Workshop-Functional%20additive%20manufacturing%20in%202D%20%26%203D%2C%20novel%20inks%2C%20and%20LASER%20based%20patterning%20technologies/">Workshop: Functional Additive Manufacturing in 2D &amp; 3D, Novel Inks and Laser Patterning</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / workshop</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-10</span><span class="meta-chip">keeplearning / workshop</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-04-06-miles-and-moments-6-apr" data-month="2025-04" data-category="life">
-          <div class="pub-cover">2025-04-06</div>
-          <div>
+          <a class="post-thumb" href="2025/04/06/Miles-and-Moments-20250406/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/a446bfbb00dc.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/04/06/Miles-and-Moments-20250406/">Miles and Moments: 6 Apr</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-04-06</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-03" data-month="2025-03" data-category="articles">
-          <div class="pub-cover">2025-03-29</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/03/29/Best-wearable-device-smart-sensors-labs-worldwide/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🏆</span></a>
+          <div class="post-info">
             <h3><a href="2025/03/29/Best-wearable-device-smart-sensors-labs-worldwide/">Best wearable device (smart sensors) labs worldwide!</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles / researchNotes</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-29</span><span class="meta-chip">articles / researchNotes</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-03-29-miles-and-moments-29-mar" data-month="2025-03" data-category="life">
-          <div class="pub-cover">2025-03-29</div>
-          <div>
+          <a class="post-thumb" href="2025/03/29/Miles-and-Moments-20250329/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/4d7df08e34a4.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/03/29/Miles-and-Moments-20250329/">Miles and Moments: 29 Mar</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-29</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-03-22-miles-and-moments-22-mar" data-month="2025-03" data-category="life">
-          <div class="pub-cover">2025-03-22</div>
-          <div>
+          <a class="post-thumb" href="2025/03/22/Miles-and-Moments-20250322/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/9e63de2e5ff4.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/03/22/Miles-and-Moments-20250322/">Miles and Moments: 22 Mar</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-22</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-03-21-seminar-shery-huang-cambridge" data-month="2025-03" data-category="keeplearning">
-          <div class="pub-cover">2025-03-21</div>
-          <div>
+          <a class="post-thumb" href="2025/03/21/seminor-Cambridge-Shery-Huang/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/1ad9f2f20104.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/03/21/seminor-Cambridge-Shery-Huang/">Seminar: Shery Huang (Cambridge)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-21</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-03-18-why-do-we-set-boundaries-for-ourselves" data-month="2025-03" data-category="articles">
-          <div class="pub-cover">2025-03-18</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/03/18/Interdisciplary-project/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🧱</span></a>
+          <div class="post-info">
             <h3><a href="2025/03/18/Interdisciplary-project/">Why Do We Set Boundaries for Ourselves?</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-18</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-03-09-2025-reading-log" data-month="2025-03" data-category="readings">
-          <div class="pub-cover">2025-03-09</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/03/09/2025-reading-plan/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">📖</span></a>
+          <div class="post-info">
             <h3><a href="2025/03/09/2025-reading-plan/">2025 Reading Log</a></h3>
-            <div class="archive-meta"><span class="meta-chip">readings / reading_log</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-09</span><span class="meta-chip">readings / reading_log</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-03-08-a-perfect-day" data-month="2025-03" data-category="articles">
-          <div class="pub-cover">2025-03-08</div>
-          <div>
+          <a class="post-thumb" href="2025/03/08/A-perfect-day/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/623ec8ef4232.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/03/08/A-perfect-day/">A perfect day</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-08</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-03-02-miles-and-moments-cambridge" data-month="2025-03" data-category="life">
-          <div class="pub-cover">2025-03-02</div>
-          <div>
+          <a class="post-thumb" href="2025/03/02/Miles-and-Moments-20250302-Cambridge/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/d55a1bc04710.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/03/02/Miles-and-Moments-20250302-Cambridge/">Miles and Moments: Cambridge</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-03-02</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-02" data-month="2025-02" data-category="articles">
-          <div class="pub-cover">2025-02-28</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/02/28/The-reason-to-write-a-blog/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">✍️</span></a>
+          <div class="post-info">
             <h3><a href="2025/02/28/The-reason-to-write-a-blog/">The reason to write a blog</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-02-28</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-02-23-the-toxicity-of-solvents-a-closer-look-at-why-most-solvents-are-harmful" data-month="2025-02" data-category="articles">
-          <div class="pub-cover">2025-02-23</div>
-          <div>
+          <a class="post-thumb" href="2025/02/23/The-Toxicity-of-Solvents-A-Closer-Look-at-Why-Most-Solvents-Are-Harmful/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/627f5b5889fa.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/02/23/The-Toxicity-of-Solvents-A-Closer-Look-at-Why-Most-Solvents-Are-Harmful/">The Toxicity of Solvents: A Closer Look at Why Most Solvents Are Harmful!</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-02-23</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-02-15-miles-and-moments-kasteel-koude-keuken" data-month="2025-02" data-category="life">
-          <div class="pub-cover">2025-02-15</div>
-          <div>
+          <a class="post-thumb" href="2025/02/15/Miles-and-Moments-20250215-Kasteel%20Koude%20Keuken/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/9fb8ae9c389d.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/02/15/Miles-and-Moments-20250215-Kasteel%20Koude%20Keuken/">Miles and Moments: Kasteel Koude Keuken</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-02-15</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-02-14-valentine-s-day-a-test-for-generating-a-video-for-my-friend" data-month="2025-02" data-category="articles">
-          <div class="pub-cover">2025-02-14</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/02/14/Valentine&#39;s-day/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">💌</span></a>
+          <div class="post-info">
             <h3><a href="2025/02/14/Valentine&#39;s-day/">Valentine&#39;s Day: A Test for Generating a Video for My Friend</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-02-14</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-02-09-ml-ch-6-decision-trees" data-month="2025-02" data-category="keeplearning">
-          <div class="pub-cover">2025-02-09</div>
-          <div>
+          <a class="post-thumb" href="2025/02/09/ML-Ch6-Decision-Trees/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/2277f7cbe218.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/02/09/ML-Ch6-Decision-Trees/">ML Ch. 6: Decision Trees</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / machineLearning</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-02-09</span><span class="meta-chip">keeplearning / machineLearning</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-02-08-miles-and-moments-8-feb" data-month="2025-02" data-category="life">
-          <div class="pub-cover">2025-02-08</div>
-          <div>
+          <a class="post-thumb" href="2025/02/08/Miles-and-Moments-20250208/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/6092afcd30d2.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/02/08/Miles-and-Moments-20250208/">Miles and Moments: 8 Feb</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-02-08</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-02-01-miles-and-moments-hi-robin" data-month="2025-02" data-category="life">
-          <div class="pub-cover">2025-02-01</div>
-          <div>
+          <a class="post-thumb" href="2025/02/01/Miles-and-Moments-20250201-Hi-Robin/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/5208c4f3db28.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/02/01/Miles-and-Moments-20250201-Hi-Robin/">Miles and Moments: Hi, Robin!</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-02-01</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="month-2025-01" data-month="2025-01" data-category="life">
-          <div class="pub-cover">2025-01-28</div>
-          <div>
+          <a class="post-thumb" href="2025/01/28/%E6%96%B0%E5%B9%B4%E5%BF%AB%E4%B9%90%EF%BC%81/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/9cf1347dc9b3.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/28/%E6%96%B0%E5%B9%B4%E5%BF%AB%E4%B9%90%EF%BC%81/">新年快乐！</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-28</span><span class="meta-chip">life</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-27-seminar-ai-insights-from-wearable-sensors-stanford-ewear" data-month="2025-01" data-category="keeplearning">
-          <div class="pub-cover">2025-01-27</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/01/27/eWEAR-Seminar-AI-insights-from-wearable-sensors-Stanford-University/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">⌚</span></a>
+          <div class="post-info">
             <h3><a href="2025/01/27/eWEAR-Seminar-AI-insights-from-wearable-sensors-Stanford-University/">Seminar: AI Insights from Wearable Sensors (Stanford eWEAR)</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / seminars</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-27</span><span class="meta-chip">keeplearning / seminars</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-25-miles-and-moments-25-jan" data-month="2025-01" data-category="life">
-          <div class="pub-cover">2025-01-25</div>
-          <div>
+          <a class="post-thumb" href="2025/01/25/Miles-and-Moments-20250125/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/80b721769fe6.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/25/Miles-and-Moments-20250125/">Miles and Moments: 25 Jan</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / runEmilyRun</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-25</span><span class="meta-chip">life / runEmilyRun</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-20-there-is-no-diabetic-foot-in-heaven" data-month="2025-01" data-category="life">
-          <div class="pub-cover">2025-01-20</div>
-          <div>
+          <a class="post-thumb" href="2025/01/20/There-is-no-diabetic-foot-in-heaven/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/a6a9c17b33b5.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/20/There-is-no-diabetic-foot-in-heaven/">There is no diabetic foot in heaven</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / knowMyself</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-20</span><span class="meta-chip">life / knowMyself</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-13-why-do-we-need-to-pay-brussels-airport-supplement" data-month="2025-01" data-category="life">
-          <div class="pub-cover">2025-01-13</div>
-          <div>
+          <a class="post-thumb" href="2025/01/13/Why-do-we-need-to-pay-Brussels-Airport-Supplement/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/2701c3ced7b4.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/13/Why-do-we-need-to-pay-Brussels-Airport-Supplement/">Why do we need to pay Brussels Airport Supplement?</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-13</span><span class="meta-chip">life</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-10-vriend-of-vriendin-dutch-is-interesting" data-month="2025-01" data-category="life">
-          <div class="pub-cover">2025-01-10</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/01/10/Vriend-of-Vriendin-Dutch-is-interesting/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🗣️</span></a>
+          <div class="post-info">
             <h3><a href="2025/01/10/Vriend-of-Vriendin-Dutch-is-interesting/">Vriend of Vriendin? Dutch is interesting!</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-10</span><span class="meta-chip">life</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-09-ml-ch-2-part-2-end-to-end-machine-learning-project" data-month="2025-01" data-category="keeplearning">
-          <div class="pub-cover">2025-01-09</div>
-          <div>
+          <a class="post-thumb" href="2025/01/09/ML-Ch2-P2-End-to-End-Machine-Learning-Project/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/9981921a000e.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/09/ML-Ch2-P2-End-to-End-Machine-Learning-Project/">ML Ch. 2 (Part 2): End-to-End Machine Learning Project</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / machineLearning</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-09</span><span class="meta-chip">keeplearning / machineLearning</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-04-literature-review-1-multimaterial-cryogenic-printing-of-3d-soft-hydrogel-machines" data-month="2025-01" data-category="articles">
-          <div class="pub-cover">2025-01-04</div>
-          <div>
+          <a class="post-thumb" href="2025/01/04/1-Multimaterial-cryogenic-printing-of-three-dimensional-soft-hydrogel-machines/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/e16f1905313f.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/04/1-Multimaterial-cryogenic-printing-of-three-dimensional-soft-hydrogel-machines/">Literature Review #1: Multimaterial Cryogenic Printing of 3D Soft Hydrogel Machines</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles / literatureReview</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-04</span><span class="meta-chip">articles / literatureReview</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-03-literature-review-0-3d-printed-pdms-graphene-sensors-with-tunable-sensitivity" data-month="2025-01" data-category="articles">
-          <div class="pub-cover">2025-01-03</div>
-          <div>
+          <a class="post-thumb" href="2025/01/03/0-3D-printed-PDMS-Graphene-sensors-with-tunable-sensitivity/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/3d7c30bda152.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/03/0-3D-printed-PDMS-Graphene-sensors-with-tunable-sensitivity/">Literature Review #0: 3D-Printed PDMS/Graphene Sensors with Tunable Sensitivity</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles / literatureReview</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-03</span><span class="meta-chip">articles / literatureReview</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-03-ml-ch-2-part-1-end-to-end-machine-learning-project" data-month="2025-01" data-category="keeplearning">
-          <div class="pub-cover">2025-01-03</div>
-          <div>
+          <a class="post-thumb" href="2025/01/03/ML-Ch2-P1-End-to-End-Machine-Learning-Project/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/b9d284e4cf0f.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2025/01/03/ML-Ch2-P1-End-to-End-Machine-Learning-Project/">ML Ch. 2 (Part 1): End-to-End Machine Learning Project</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / machineLearning</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-03</span><span class="meta-chip">keeplearning / machineLearning</span></div>
           </div>
         </article>
         <article class="publication" id="post-2025-01-01-ml-ch-1-the-machine-learning-landscape" data-month="2025-01" data-category="keeplearning">
-          <div class="pub-cover">2025-01-01</div>
-          <div>
+          <a class="post-thumb post-thumb--empty" href="2025/01/01/ML-Ch1-The-Machine-Learning-Landscape/" tabindex="-1" aria-hidden="true"><span class="post-thumb-icon">🧠</span></a>
+          <div class="post-info">
             <h3><a href="2025/01/01/ML-Ch1-The-Machine-Learning-Landscape/">ML Ch. 1: The Machine Learning Landscape</a></h3>
-            <div class="archive-meta"><span class="meta-chip">keeplearning / machineLearning</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2025-01-01</span><span class="meta-chip">keeplearning / machineLearning</span></div>
           </div>
         </article>
         <article class="publication" id="month-2024-12" data-month="2024-12" data-category="life">
-          <div class="pub-cover">2024-12-29</div>
-          <div>
+          <a class="post-thumb" href="2024/12/29/Breathe-and-Allow-Things-to-Pass/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/b7d015468b69.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2024/12/29/Breathe-and-Allow-Things-to-Pass/">Breathe and Allow Things to Pass</a></h3>
-            <div class="archive-meta"><span class="meta-chip">life / knowMyself</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2024-12-29</span><span class="meta-chip">life / knowMyself</span></div>
           </div>
         </article>
         <article class="publication" id="post-2024-12-28-regulating-emotions-invasive-or-non-invasive" data-month="2024-12" data-category="articles">
-          <div class="pub-cover">2024-12-28</div>
-          <div>
+          <a class="post-thumb" href="2024/12/28/Regulating-Emotions-Invasive-or-Non-invasive/" tabindex="-1" aria-hidden="true"><img src="img/thumbs/156329fc6133.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="post-info">
             <h3><a href="2024/12/28/Regulating-Emotions-Invasive-or-Non-invasive/">Regulating Emotions: Invasive or Non-invasive?</a></h3>
-            <div class="archive-meta"><span class="meta-chip">articles</span></div>
+            <div class="archive-meta"><span class="meta-chip meta-date">2024-12-28</span><span class="meta-chip">articles</span></div>
           </div>
         </article>
         <!-- BLOG-LIST:END --></div>
