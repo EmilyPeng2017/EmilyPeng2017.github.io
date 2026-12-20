@@ -35,8 +35,15 @@ for (const name of skipped) {
   console.log(`  To regenerate it anyway (its page will switch to the new layout): publish.bat ${name}`);
 }
 
+const refreshSite = () => {
+  // Rebuild the static post list on blogs.html and the description/share tags on every page.
+  execFileSync(process.execPath, [path.join("tools", "build-blog-index.mjs")], { stdio: "inherit", cwd: root });
+  execFileSync(process.execPath, [path.join("tools", "seo-meta.mjs")], { stdio: "inherit", cwd: root });
+};
+
 if (todo.length === 0) {
   console.log("No new or edited posts to generate.");
+  refreshSite();
   process.exit(0);
 }
 
@@ -47,3 +54,4 @@ for (const [name, h] of todo) {
   save();
 }
 console.log(`\nGenerated ${todo.length} post(s).`);
+refreshSite();

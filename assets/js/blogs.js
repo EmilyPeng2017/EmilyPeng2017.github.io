@@ -1,165 +1,156 @@
+// The post list and timeline are written into blogs.html by tools/build-blog-index.mjs.
+// This script only adds extras on top: search, category filters and the
+// "you are here" highlight in the timeline. If the static list is ever missing,
+// it falls back to drawing the list from window.BLOG_POSTS.
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("blog-list");
   const counter = document.getElementById("blog-count");
   const timeline = document.getElementById("blog-timeline");
-  const posts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+  if (!container) return;
 
-  if (counter) {
-    counter.textContent = `${posts.length} posts`;
+  if (!container.querySelector(".publication")) {
+    renderFallback(container, timeline, counter);
   }
 
-  if (!container) {
-    return;
-  }
-
-  if (!posts.length) {
+  const articles = Array.from(container.querySelectorAll(".publication"));
+  if (!articles.length) {
     container.innerHTML = "<p>No posts found.</p>";
     return;
   }
 
-  container.innerHTML = posts.map((post) => {
-    const category = post.categories ? `<span class="meta-chip">${escapeHtml(post.categories)}</span>` : "";
-    const monthId = getMonthId(post.date);
-    return `
-      <article class="publication" id="post-${escapeAttr(slugify(post.date + "-" + post.title))}" data-month="${escapeAttr(monthId)}">
-        <div class="pub-cover">${escapeHtml(post.date)}</div>
-        <div>
-          <h3><a href="${escapeAttr(post.url)}" target="_blank" rel="noreferrer">${escapeHtml(post.title)}</a></h3>
-          <div class="archive-meta">
-            ${category}
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-
-  if (timeline) {
-    renderTimeline(timeline, posts);
-    trackActiveMonth(timeline);
-  }
+  setupFilters(container, articles, counter, timeline);
+  if (timeline) trackActiveMonth(timeline, articles);
 });
 
-const monthFormatter = new Intl.DateTimeFormat("en", { month: "short" });
+function setupFilters(container, articles, counter, timeline) {
+  const total = articles.length;
+  const counts = {};
+  articles.forEach((a) => {
+    const c = a.dataset.category || "other";
+    counts[c] = (counts[c] || 0) + 1;
+  });
+  const categories = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
 
-function renderTimeline(container, posts) {
-  const grouped = posts.reduce((result, post) => {
-    const date = parsePostDate(post.date);
-    if (!date) {
-      return result;
-    }
+  const bar = document.createElement("div");
+  bar.className = "blog-filters";
+  bar.innerHTML = `
+    <input type="search" class="blog-search" placeholder="Search posts…" aria-label="Search posts">
+    <div class="blog-chips" role="group" aria-label="Filter by category">
+      <button type="button" class="blog-chip is-active" data-category="">All <span>${total}</span></button>
+      ${categories.map((c) => `<button type="button" class="blog-chip" data-category="${escapeHtml(c)}">${escapeHtml(c)} <span>${counts[c]}</span></button>`).join("")}
+    </div>`;
+  container.parentNode.insertBefore(bar, container);
 
-    const year = String(date.getUTCFullYear());
-    const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-    const monthKey = `${year}-${month}`;
+  const input = bar.querySelector(".blog-search");
+  const chips = Array.from(bar.querySelectorAll(".blog-chip"));
+  const empty = document.createElement("p");
+  empty.className = "blog-empty";
+  empty.textContent = "No posts match.";
+  empty.hidden = true;
+  container.appendChild(empty);
 
-    if (!result[year]) {
-      result[year] = { count: 0, months: {} };
-    }
+  let category = "";
+  const apply = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    articles.forEach((a) => {
+      const text = a.textContent.toLowerCase();
+      const ok = (!category || a.dataset.category === category) && words.every((w) => text.includes(w));
+      a.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    empty.hidden = shown > 0;
+    if (counter) counter.textContent = shown === total ? `${total} posts` : `${shown} of ${total} posts`;
+  };
 
-    if (!result[year].months[monthKey]) {
-      result[year].months[monthKey] = {
-        label: monthFormatter.format(date),
-        count: 0,
-        target: `month-${monthKey}`
-      };
-    }
+  input.addEventListener("input", apply);
+  chips.forEach((chip) => chip.addEventListener("click", () => {
+    category = chip.dataset.category;
+    chips.forEach((c) => c.classList.toggle("is-active", c === chip));
+    apply();
+  }));
 
-    result[year].count += 1;
-    result[year].months[monthKey].count += 1;
-    return result;
-  }, {});
-
-  Object.entries(grouped).forEach(([, yearGroup]) => {
-    Object.entries(yearGroup.months).forEach(([monthKey]) => {
-      const firstPost = document.querySelector(`[data-month="${monthKey}"]`);
-      if (firstPost) {
-        firstPost.id = `month-${monthKey}`;
+  // Jumping to a month from the timeline clears any filter so the target is visible.
+  if (timeline) {
+    timeline.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) return;
+      if (input.value || category) {
+        input.value = "";
+        category = "";
+        chips.forEach((c, i) => c.classList.toggle("is-active", i === 0));
+        apply();
       }
     });
-  });
-
-  container.innerHTML = Object.entries(grouped)
-    .sort(([a], [b]) => Number(b) - Number(a))
-    .map(([year, yearGroup]) => {
-      const firstMonth = Object.keys(yearGroup.months).sort().reverse()[0];
-      const yearTarget = yearGroup.months[firstMonth].target;
-      const months = Object.entries(yearGroup.months)
-        .sort(([a], [b]) => b.localeCompare(a))
-        .map(([monthKey, monthGroup]) => `
-          <a class="timeline-month" href="#${escapeAttr(monthGroup.target)}" data-month-link="${escapeAttr(monthKey)}">
-            <span>${escapeHtml(monthGroup.label)}</span>
-            <span class="timeline-count">${monthGroup.count}</span>
-          </a>
-        `).join("");
-
-      return `
-        <div class="timeline-year">
-          <a class="timeline-year-link" href="#${escapeAttr(yearTarget)}">
-            <span>${escapeHtml(year)}</span>
-            <span class="timeline-count">${yearGroup.count}</span>
-          </a>
-          <div class="timeline-months">${months}</div>
-        </div>
-      `;
-    })
-    .join("");
+  }
 }
 
-function trackActiveMonth(timeline) {
-  const posts = Array.from(document.querySelectorAll("[data-month]"));
+function trackActiveMonth(timeline, articles) {
   const links = Array.from(timeline.querySelectorAll("[data-month-link]"));
+  if (!links.length || !("IntersectionObserver" in window)) return;
 
-  if (!posts.length || !links.length || !("IntersectionObserver" in window)) {
-    return;
-  }
-
-  const setActive = (monthKey) => {
-    links.forEach((link) => {
-      link.classList.toggle("is-active", link.dataset.monthLink === monthKey);
-    });
+  const setActive = (month) => {
+    links.forEach((link) => link.classList.toggle("is-active", link.dataset.monthLink === month));
   };
 
   const observer = new IntersectionObserver((entries) => {
     const visible = entries
       .filter((entry) => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (visible) setActive(visible.target.dataset.month);
+  }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
 
-    if (visible) {
-      setActive(visible.target.dataset.month);
-    }
-  }, {
-    rootMargin: "-20% 0px -70% 0px",
-    threshold: 0
+  articles.forEach((a) => observer.observe(a));
+  setActive(articles[0].dataset.month);
+}
+
+// ---- Fallback rendering (only used if blogs.html has no static list) ----
+
+function renderFallback(container, timeline, counter) {
+  const posts = (Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS.slice() : [])
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  if (counter) counter.textContent = `${posts.length} posts`;
+
+  const seen = new Set();
+  container.innerHTML = posts.map((post) => {
+    const month = /^\d{4}-\d{2}-\d{2}$/.test(String(post.date)) ? String(post.date).slice(0, 7) : "unknown";
+    let id = `post-${slugify(post.date + "-" + post.title)}`;
+    if (month !== "unknown" && !seen.has(month)) { seen.add(month); id = `month-${month}`; }
+    const category = String(post.categories || "").split("/")[0].trim() || "other";
+    const chip = post.categories ? `<span class="meta-chip">${escapeHtml(post.categories)}</span>` : "";
+    return `
+      <article class="publication" id="${escapeHtml(id)}" data-month="${escapeHtml(month)}" data-category="${escapeHtml(category)}">
+        <div class="pub-cover">${escapeHtml(post.date)}</div>
+        <div>
+          <h3><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h3>
+          <div class="archive-meta">${chip}</div>
+        </div>
+      </article>`;
+  }).join("");
+
+  if (!timeline || timeline.children.length) return;
+  const fmt = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
+  const years = {};
+  posts.forEach((post) => {
+    const m = String(post.date).slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(m)) return;
+    const y = (years[m.slice(0, 4)] ||= { count: 0, months: {} });
+    y.count += 1;
+    y.months[m] = (y.months[m] || 0) + 1;
   });
-
-  posts.forEach((post) => observer.observe(post));
-  setActive(posts[0].dataset.month);
-}
-
-function getMonthId(dateValue) {
-  const date = parsePostDate(dateValue);
-  if (!date) {
-    return "unknown";
-  }
-
-  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
-}
-
-function parsePostDate(dateValue) {
-  const match = String(dateValue).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!match) {
-    return null;
-  }
-
-  return new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  timeline.innerHTML = Object.keys(years).sort().reverse().map((year) => {
+    const months = Object.keys(years[year].months).sort().reverse();
+    return `
+      <div class="timeline-year">
+        <a class="timeline-year-link" href="#month-${months[0]}"><span>${year}</span><span class="timeline-count">${years[year].count}</span></a>
+        <div class="timeline-months">${months.map((m) => `
+          <a class="timeline-month" href="#month-${m}" data-month-link="${m}"><span>${fmt.format(new Date(m + "-01T00:00:00Z"))}</span><span class="timeline-count">${years[year].months[m]}</span></a>`).join("")}
+        </div>
+      </div>`;
+  }).join("");
 }
 
 function slugify(value) {
-  return String(value)
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "") || "post";
+  return String(value).trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "post";
 }
 
 function escapeHtml(value) {
@@ -167,10 +158,6 @@ function escapeHtml(value) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/\"/g, "&quot;")
+    .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
-}
-
-function escapeAttr(value) {
-  return escapeHtml(value);
 }

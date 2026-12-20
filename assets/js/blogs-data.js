@@ -1,15 +1,15 @@
 window.BLOG_POSTS = [
   {
-    "title": "Environmental Intelligence: from measurement to decision",
-    "date": "2026-10-22",
-    "categories": "keeplearning / seminars",
-    "url": "2026/10/22/seminar-Environmental-Intelligence-2026-10-22/"
-  },
-  {
     "title": "TechSANS: An X-Ray of a Digital Phenotyping Study",
     "date": "2026-12-01",
     "categories": "keeplearning / seminars",
     "url": "2026/12/01/seminar-TechSANS-Digital-Phenotyping-2026-12-01/"
+  },
+  {
+    "title": "Environmental Intelligence: from measurement to decision",
+    "date": "2026-10-22",
+    "categories": "keeplearning / seminars",
+    "url": "2026/10/22/seminar-Environmental-Intelligence-2026-10-22/"
   },
   {
     "title": "Debugging STM32WB BLE: FUS, the state machine, and a 5-second timeout",
@@ -18,9 +18,9 @@ window.BLOG_POSTS = [
     "url": "2026/09/23/Debugging-STM32WB-BLE-FUS-the-state-machine-and-a-5-second-timeout/"
   },
   {
-    "title": "AI-assisted software development (By Delaware)",
+    "title": "Seminar: AI-Assisted Software Development (Delaware)",
     "date": "2026-05-26",
-    "categories": "seminars / notes",
+    "categories": "keeplearning / seminars",
     "url": "2026/05/26/Seminar-Notes-2026-05-26/"
   },
   {
@@ -30,25 +30,25 @@ window.BLOG_POSTS = [
     "url": "2026/05/13/Prof-Cecilia-Mascolo-Lab-Paper-Reading-Notes/"
   },
   {
-    "title": "seminar_Stanford_CMOS_Integrated_Circuits",
+    "title": "Seminar: CMOS Integrated Circuits (Stanford)",
     "date": "2026-04-27",
     "categories": "keeplearning / seminars",
     "url": "2026/04/27/seminor-stanford_ConstantineSideris/"
   },
   {
-    "title": "seminar_a seminar I cannot understand",
+    "title": "Seminar: A Seminar I Couldn't Understand",
     "date": "2025-09-08",
     "categories": "keeplearning / seminars",
     "url": "2025/09/08/seminor-september/"
   },
   {
-    "title": "Miles and Moments_20250830",
+    "title": "Miles and Moments: 30 Aug",
     "date": "2025-08-30",
     "categories": "life / runEmilyRun",
     "url": "2025/08/30/Miles-and-Moments-20250830/"
   },
   {
-    "title": "江小涓学术自传-读书笔记",
+    "title": "读书笔记｜江小涓学术自传",
     "date": "2025-08-26",
     "categories": "readings / book_notes",
     "url": "2025/08/26/%E6%B1%9F%E5%B0%8F%E6%B6%93%E5%AD%A6%E6%9C%AF%E8%87%AA%E4%BC%A0/"
@@ -60,37 +60,37 @@ window.BLOG_POSTS = [
     "url": "2025/08/23/fireworks/"
   },
   {
-    "title": "seminar_Stanford_Siddharth Krishnan",
+    "title": "Seminar: Siddharth Krishnan (Stanford)",
     "date": "2025-08-18",
     "categories": "keeplearning / seminars",
     "url": "2025/08/18/seminor-stanford_Siddharth/"
   },
   {
-    "title": "Miles and Moments_20250816",
+    "title": "Miles and Moments: 16 Aug",
     "date": "2025-08-16",
     "categories": "life / runEmilyRun",
     "url": "2025/08/16/Miles-and-Moments-20250816/"
   },
   {
-    "title": "Miles and Moments_20250809_Say Hi to Passerby",
+    "title": "Miles and Moments: Say Hi to Passerby",
     "date": "2025-08-09",
     "categories": "life / runEmilyRun",
     "url": "2025/08/09/Miles-and-Moments-20250809/"
   },
   {
-    "title": "Miles and Moments_20250726_Lovely Moment in Cambridge",
+    "title": "Miles and Moments: Lovely Moment in Cambridge",
     "date": "2025-07-26",
     "categories": "life / runEmilyRun",
     "url": "2025/07/26/Miles-and-Moments-20250726/"
   },
   {
-    "title": "seminar_MIT-XuanheZhao",
+    "title": "Seminar: Xuanhe Zhao (MIT)",
     "date": "2025-07-24",
     "categories": "keeplearning / seminars",
     "url": "2025/07/24/seminor-MIT-XuanheZhao/"
   },
   {
-    "title": "人生护城河-读书笔记",
+    "title": "读书笔记｜人生护城河",
     "date": "2025-07-23",
     "categories": "readings / book_notes",
     "url": "2025/07/23/%E4%BA%BA%E7%94%9F%E6%8A%A4%E5%9F%8E%E6%B2%B3/"
@@ -102,7 +102,7 @@ window.BLOG_POSTS = [
     "url": "2025/07/20/yourStory/"
   },
   {
-    "title": "月亮照在阿姆河上-读书笔记",
+    "title": "读书笔记｜月亮照在阿姆河上",
     "date": "2025-07-12",
     "categories": "readings / book_notes",
     "url": "2025/07/12/%E6%9C%88%E4%BA%AE%E7%85%A7%E5%9C%A8%E9%98%BF%E5%A7%86%E6%B2%B3%E4%B8%8A-%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/"
@@ -114,7 +114,7 @@ window.BLOG_POSTS = [
     "url": "2025/07/07/teamwork/"
   },
   {
-    "title": "Miles and Moments_20250705",
+    "title": "Miles and Moments: 5 Jul",
     "date": "2025-07-05",
     "categories": "life / runEmilyRun",
     "url": "2025/07/05/Miles-and-Moments-20250705/"
@@ -126,7 +126,7 @@ window.BLOG_POSTS = [
     "url": "2025/07/04/visitofJan/"
   },
   {
-    "title": "Miles and Moments_20250627",
+    "title": "Miles and Moments: 27 Jun",
     "date": "2025-06-27",
     "categories": "life / runEmilyRun",
     "url": "2025/06/27/Miles-and-Moments-20250627/"
@@ -144,37 +144,37 @@ window.BLOG_POSTS = [
     "url": "2025/06/24/meditation/"
   },
   {
-    "title": "Miles and Moments_20250617",
+    "title": "Miles and Moments: 17 Jun",
     "date": "2025-06-17",
     "categories": "life / runEmilyRun",
     "url": "2025/06/17/Miles-and-Moments-20250617/"
   },
   {
-    "title": "Miles and Moments_20250607",
+    "title": "Miles and Moments: 7 Jun",
     "date": "2025-06-07",
     "categories": "life / runEmilyRun",
     "url": "2025/06/07/Miles-and-Moments-20250607/"
   },
   {
-    "title": "seminar_eWEAR Seminar_Sleep wearables",
+    "title": "Seminar: Sleep Wearables (Stanford eWEAR)",
     "date": "2025-06-02",
     "categories": "keeplearning / seminars",
     "url": "2025/06/02/seminor-sleep/"
   },
   {
-    "title": "4_A linear flexible graphene pressure sensor",
+    "title": "Literature Review #4: A Linear Flexible Graphene Pressure Sensor",
     "date": "2025-05-31",
     "categories": "articles / literatureReview",
     "url": "2025/05/31/4_nonlinear/"
   },
   {
-    "title": "Miles and Moments_20250526",
+    "title": "Miles and Moments: 26 May",
     "date": "2025-05-26",
     "categories": "life / runEmilyRun",
     "url": "2025/05/26/Miles-and-Moments-20250526/"
   },
   {
-    "title": "3_Shape-programmable lamellar aerogel pressure sensing",
+    "title": "Literature Review #3: Shape-Programmable Lamellar Aerogel Pressure Sensing",
     "date": "2025-05-25",
     "categories": "articles / literatureReview",
     "url": "2025/05/25/3_shape%20programmable/"
@@ -192,13 +192,13 @@ window.BLOG_POSTS = [
     "url": "2025/05/07/how%20to%20face%20the%20greatest%20challenge/"
   },
   {
-    "title": "seminar_Professor Olli Ikkala_Multiscale Biofabrication Towards System 'Engineering' Biology",
+    "title": "Seminar: Multiscale Biofabrication Towards System ‘Engineering’ Biology (Prof. Olli Ikkala)",
     "date": "2025-05-06",
     "categories": "keeplearning / seminars",
     "url": "2025/05/06/seminor-Professor%20Olli%20Ikkala/"
   },
   {
-    "title": "Miles and Moments_20250503",
+    "title": "Miles and Moments: 3 May",
     "date": "2025-05-03",
     "categories": "life / runEmilyRun",
     "url": "2025/05/03/Miles-and-Moments-20250503/"
@@ -210,19 +210,19 @@ window.BLOG_POSTS = [
     "url": "2025/05/01/Electronic%20skin%20and%20the%20future%20of%20wearable%20technology/"
   },
   {
-    "title": "Miles and Moments_20250426",
+    "title": "Miles and Moments: 26 Apr",
     "date": "2025-04-26",
     "categories": "life / runEmilyRun",
     "url": "2025/04/26/Miles-and-Moments-20250426/"
   },
   {
-    "title": "Material research for wearable and implantable devices_Stanford University'",
+    "title": "Seminar: Material Research for Wearable and Implantable Devices (Stanford)",
     "date": "2025-04-25",
     "categories": "keeplearning / seminars",
     "url": "2025/04/25/Seminar-Material%20research%20for%20wearables%20and%20implantable%20devices/"
   },
   {
-    "title": "From Lab to Launch-Bridging the Gap Between Science and Entrepreneurship",
+    "title": "From Lab to Launch: Bridging the Gap Between Science and Entrepreneurship",
     "date": "2025-04-24",
     "categories": "articles",
     "url": "2025/04/24/Thoughts-after-the-event-from-lab-to-launch/"
@@ -234,25 +234,25 @@ window.BLOG_POSTS = [
     "url": "2025/04/21/The-eager-to-help-others-is-called-selfish/"
   },
   {
-    "title": "2_A wireless, self-powered smart insole for gait monitoring and recognition via nonlinear synergistic pressure sensing",
+    "title": "Literature Review #2: A Wireless, Self-Powered Smart Insole for Gait Monitoring",
     "date": "2025-04-19",
     "categories": "articles / literatureReview",
     "url": "2025/04/19/2_A%20wireless%20self-powered%20smart%20insole%20for%20gait%20monitoring%20and%20recognition%20via%20nonlinear%20synergistic%20pressure%20sensing/"
   },
   {
-    "title": "Miles and Moments_20250412",
+    "title": "Miles and Moments: 12 Apr",
     "date": "2025-04-12",
     "categories": "life / runEmilyRun",
     "url": "2025/04/12/Miles-and-Moments-20250412/"
   },
   {
-    "title": "Workshop-Functional additive manufacturing in 2D & 3D, novel inks, and LASER based patterning technologies",
+    "title": "Workshop: Functional Additive Manufacturing in 2D & 3D, Novel Inks and Laser Patterning",
     "date": "2025-04-10",
     "categories": "keeplearning / workshop",
     "url": "2025/04/10/Workshop-Functional%20additive%20manufacturing%20in%202D%20%26%203D%2C%20novel%20inks%2C%20and%20LASER%20based%20patterning%20technologies/"
   },
   {
-    "title": "Miles and Moments_20250406",
+    "title": "Miles and Moments: 6 Apr",
     "date": "2025-04-06",
     "categories": "life / runEmilyRun",
     "url": "2025/04/06/Miles-and-Moments-20250406/"
@@ -264,19 +264,19 @@ window.BLOG_POSTS = [
     "url": "2025/03/29/Best-wearable-device-smart-sensors-labs-worldwide/"
   },
   {
-    "title": "Miles and Moments_20250329",
+    "title": "Miles and Moments: 29 Mar",
     "date": "2025-03-29",
     "categories": "life / runEmilyRun",
     "url": "2025/03/29/Miles-and-Moments-20250329/"
   },
   {
-    "title": "Miles and Moments_20250322",
+    "title": "Miles and Moments: 22 Mar",
     "date": "2025-03-22",
     "categories": "life / runEmilyRun",
     "url": "2025/03/22/Miles-and-Moments-20250322/"
   },
   {
-    "title": "seminar_Cambridge_Shery Huang",
+    "title": "Seminar: Shery Huang (Cambridge)",
     "date": "2025-03-21",
     "categories": "keeplearning / seminars",
     "url": "2025/03/21/seminor-Cambridge-Shery-Huang/"
@@ -288,7 +288,7 @@ window.BLOG_POSTS = [
     "url": "2025/03/18/Interdisciplary-project/"
   },
   {
-    "title": "2025_reading_log",
+    "title": "2025 Reading Log",
     "date": "2025-03-09",
     "categories": "readings / reading_log",
     "url": "2025/03/09/2025-reading-plan/"
@@ -300,7 +300,7 @@ window.BLOG_POSTS = [
     "url": "2025/03/08/A-perfect-day/"
   },
   {
-    "title": "Miles and Moments_20250302_Cambridge",
+    "title": "Miles and Moments: Cambridge",
     "date": "2025-03-02",
     "categories": "life / runEmilyRun",
     "url": "2025/03/02/Miles-and-Moments-20250302-Cambridge/"
@@ -318,31 +318,31 @@ window.BLOG_POSTS = [
     "url": "2025/02/23/The-Toxicity-of-Solvents-A-Closer-Look-at-Why-Most-Solvents-Are-Harmful/"
   },
   {
-    "title": "Miles and Moments_20250215_Kasteel Koude Keuken",
+    "title": "Miles and Moments: Kasteel Koude Keuken",
     "date": "2025-02-15",
     "categories": "life / runEmilyRun",
     "url": "2025/02/15/Miles-and-Moments-20250215-Kasteel%20Koude%20Keuken/"
   },
   {
-    "title": "Valentine''s Day: A test for generating a video for my friend",
+    "title": "Valentine's Day: A Test for Generating a Video for My Friend",
     "date": "2025-02-14",
     "categories": "articles",
     "url": "2025/02/14/Valentine's-day/"
   },
   {
-    "title": "ML-Ch6-Decision Trees",
+    "title": "ML Ch. 6: Decision Trees",
     "date": "2025-02-09",
     "categories": "keeplearning / machineLearning",
     "url": "2025/02/09/ML-Ch6-Decision-Trees/"
   },
   {
-    "title": "Miles and Moments_20250208",
+    "title": "Miles and Moments: 8 Feb",
     "date": "2025-02-08",
     "categories": "life / runEmilyRun",
     "url": "2025/02/08/Miles-and-Moments-20250208/"
   },
   {
-    "title": "Miles and Moments_20250201_Hi, Robin!",
+    "title": "Miles and Moments: Hi, Robin!",
     "date": "2025-02-01",
     "categories": "life / runEmilyRun",
     "url": "2025/02/01/Miles-and-Moments-20250201-Hi-Robin/"
@@ -354,13 +354,13 @@ window.BLOG_POSTS = [
     "url": "2025/01/28/%E6%96%B0%E5%B9%B4%E5%BF%AB%E4%B9%90%EF%BC%81/"
   },
   {
-    "title": "eWEAR Seminar: AI insights from wearable sensors_Stanford University",
+    "title": "Seminar: AI Insights from Wearable Sensors (Stanford eWEAR)",
     "date": "2025-01-27",
     "categories": "keeplearning / seminars",
     "url": "2025/01/27/eWEAR-Seminar-AI-insights-from-wearable-sensors-Stanford-University/"
   },
   {
-    "title": "Miles and Moments_20250125",
+    "title": "Miles and Moments: 25 Jan",
     "date": "2025-01-25",
     "categories": "life / runEmilyRun",
     "url": "2025/01/25/Miles-and-Moments-20250125/"
@@ -384,31 +384,31 @@ window.BLOG_POSTS = [
     "url": "2025/01/10/Vriend-of-Vriendin-Dutch-is-interesting/"
   },
   {
-    "title": "ML-Ch2-P2-End to End Machine Learning Project",
+    "title": "ML Ch. 2 (Part 2): End-to-End Machine Learning Project",
     "date": "2025-01-09",
     "categories": "keeplearning / machineLearning",
     "url": "2025/01/09/ML-Ch2-P2-End-to-End-Machine-Learning-Project/"
   },
   {
-    "title": "1_Multimaterial Cryogenic Printing of Three-Dimensional Soft Hydrogel Machines",
+    "title": "Literature Review #1: Multimaterial Cryogenic Printing of 3D Soft Hydrogel Machines",
     "date": "2025-01-04",
     "categories": "articles / literatureReview",
     "url": "2025/01/04/1-Multimaterial-cryogenic-printing-of-three-dimensional-soft-hydrogel-machines/"
   },
   {
-    "title": "0_3D-printed PDMS/Graphene sensors with tunable sensitivity",
+    "title": "Literature Review #0: 3D-Printed PDMS/Graphene Sensors with Tunable Sensitivity",
     "date": "2025-01-03",
     "categories": "articles / literatureReview",
     "url": "2025/01/03/0-3D-printed-PDMS-Graphene-sensors-with-tunable-sensitivity/"
   },
   {
-    "title": "ML-Ch2-P1-End to End Machine Learning Project",
+    "title": "ML Ch. 2 (Part 1): End-to-End Machine Learning Project",
     "date": "2025-01-03",
     "categories": "keeplearning / machineLearning",
     "url": "2025/01/03/ML-Ch2-P1-End-to-End-Machine-Learning-Project/"
   },
   {
-    "title": "ML-Ch1-The Machine Learning Landscape",
+    "title": "ML Ch. 1: The Machine Learning Landscape",
     "date": "2025-01-01",
     "categories": "keeplearning / machineLearning",
     "url": "2025/01/01/ML-Ch1-The-Machine-Learning-Landscape/"

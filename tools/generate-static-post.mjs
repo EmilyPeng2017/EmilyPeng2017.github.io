@@ -271,6 +271,8 @@ function updateBlogData(post) {
   if (!match) throw new Error("Could not parse assets/js/blogs-data.js");
   const posts = JSON.parse(match[1]);
   const withoutDuplicate = posts.filter((item) => item.url !== post.url);
-  withoutDuplicate.unshift(post);
+  withoutDuplicate.push(post);
+  // Newest first (ties keep their order); build-blog-index.mjs re-sorts too.
+  withoutDuplicate.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   fs.writeFileSync(dataPath, `window.BLOG_POSTS = ${JSON.stringify(withoutDuplicate, null, 2)};\n`, "utf8");
 }
