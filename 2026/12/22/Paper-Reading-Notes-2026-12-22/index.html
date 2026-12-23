@@ -55,7 +55,7 @@
 <tr><td><strong>Title</strong></td><td>WalkEar: Holistic Gait Monitoring using Earables</td><td>ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs</td></tr>
 <tr><td><strong>Authors</strong></td><td>J. Stuchbury-Wass, Y. Liu, K.-J. Butkow, J. Carter, Q. Yang, M. Ciliberto, E. Preatoni, D. Ma, C. Mascolo</td><td>J. Stuchbury-Wass, M. Ciliberto, Q. Yang, K.-J. Butkow, Y. Liu, T. Röddiger, E. Preatoni, D. Ma, C. Mascolo</td></tr>
 <tr><td><strong>Venue / year</strong></td><td>IEEE PerCom 2025</td><td>Proc. ACM IMWUT (UbiComp), Vol. 10, No. 3, 2026</td></tr>
-<tr><td><strong>Problem</strong></td><td>Wearable gait tools measure only a few parameters; no holistic walking gait tracking from everyday devices</td><td>Earable GRF estimation so far covers a single activity (walking *or* running), never several</td></tr>
+<tr><td><strong>Problem</strong></td><td>Wearable gait tools measure only a few parameters; no holistic walking gait tracking from everyday devices</td><td>Earable GRF estimation so far covers a single activity (walking <em>or</em> running), never several</td></tr>
 <tr><td><strong>Approach</strong></td><td>Detect gait events from earbud IMUs, derive temporal/spatial parameters, and estimate kinetic values (Gaussian-process regression) and the vertical GRF curve (gradient-boosting regression)</td><td>Treat the head as a proxy for the body's centre of mass; bilateral earable IMUs + a lightweight encoder–decoder estimate left/right GRF curves for walking, running and jumping</td></tr>
 <tr><td><strong>Data / setup</strong></td><td>13 participants; custom earphones with 6-axis IMUs; instrumented treadmill + force plates; >18,000 steps</td><td>30 participants; OpenEarable v1.4 (BMX160 IMU, 50 Hz); Bertec instrumented treadmill + Kistler force plates; public dataset ImpactEarDS</td></tr>
 <tr><td><strong>Key result</strong></td><td>MAPE 5.1% (spatio-temporal), 2.0% (kinetic); vGRF NRMSE 5.3%</td><td>GRF NRMSE 8.6%; 9.5 ms latency on a phone</td></tr>
@@ -138,7 +138,7 @@
 </li>
 <li>Kinetic parameters get worse outside the treadmill (a distribution shift), and footwear was tested on only one participant.
 </li>
-<li>Insoles are rejected as in-the-wild ground truth because their error is similar to WalkEar's own. That makes sense for absolute accuracy, but the cited study (Cramer et al., Sensors 2022) tested a <strong>capacitive</strong> insole (Moticon Insole3), not force-sensitive-resistor insoles, and reported bias at discrete points rather than full-curve error. Insoles could still serve as a *relative* reference outside the lab.
+<li>Insoles are rejected as in-the-wild ground truth because their error is similar to WalkEar's own. That makes sense for absolute accuracy, but the cited study (Cramer et al., Sensors 2022) tested a <strong>capacitive</strong> insole (Moticon Insole3), not force-sensitive-resistor insoles, and reported bias at discrete points rather than full-curve error. Insoles could still serve as a <em>relative</em> reference outside the lab.
 </li></ul>
 <h4 id="relevance-to-my-research">Relevance to my research</h4>
 <ul>
@@ -356,9 +356,9 @@
 </li></ul>
 <h2 id="references">References</h2>
 <ol>
-<li>J. Stuchbury-Wass, Y. Liu, K.-J. Butkow, J. Carter, Q. Yang, M. Ciliberto, E. Preatoni, D. Ma, and C. Mascolo. "WalkEar: Holistic Gait Monitoring using Earables." *2025 IEEE International Conference on Pervasive Computing and Communications (PerCom)*, 2025, pp. 99–109. https://doi.org/10.1109/PerCom64205.2025.00029
+<li>J. Stuchbury-Wass, Y. Liu, K.-J. Butkow, J. Carter, Q. Yang, M. Ciliberto, E. Preatoni, D. Ma, and C. Mascolo. "WalkEar: Holistic Gait Monitoring using Earables." <em>2025 IEEE International Conference on Pervasive Computing and Communications (PerCom)</em>, 2025, pp. 99–109. https://doi.org/10.1109/PerCom64205.2025.00029
 </li>
-<li>J. Stuchbury-Wass, M. Ciliberto, Q. Yang, K.-J. Butkow, Y. Liu, T. Röddiger, E. Preatoni, D. Ma, and C. Mascolo. "ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs." *Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.* 10, 3, Article 152 (September 2026), 25 pages. https://doi.org/10.1145/3831649
+<li>J. Stuchbury-Wass, M. Ciliberto, Q. Yang, K.-J. Butkow, Y. Liu, T. Röddiger, E. Preatoni, D. Ma, and C. Mascolo. "ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs." <em>Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.</em> 10, 3, Article 152 (September 2026), 25 pages. https://doi.org/10.1145/3831649
 </li></ol>
       </div>
     </article>
