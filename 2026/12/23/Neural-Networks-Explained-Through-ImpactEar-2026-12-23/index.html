@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Networks Explained Through ImpactEar - Sai (Emily) Peng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Fira+Sans:wght@400;500;700;800&family=Source+Code+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/blog-post.css">
+  <!-- seo:start -->
+  <meta name="description" content="ImpactEar (IMWUT 2026) turns earbud motion into foot forces with a small neural network, and its method section is packed with terms: tensors, convolution…">
+  <link rel="canonical" href="https://emilypeng2017.github.io/2026/12/23/Neural-Networks-Explained-Through-ImpactEar-2026-12-23/">
+  <link rel="icon" href="../../../../img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sai (Emily) Peng">
+  <meta property="og:title" content="Neural Networks Explained Through ImpactEar">
+  <meta property="og:description" content="ImpactEar (IMWUT 2026) turns earbud motion into foot forces with a small neural network, and its method section is packed with terms: tensors, convolution…">
+  <meta property="og:url" content="https://emilypeng2017.github.io/2026/12/23/Neural-Networks-Explained-Through-ImpactEar-2026-12-23/">
+  <meta property="og:image" content="https://emilypeng2017.github.io/img/blogs/20261223/tensor_shape.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:end -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="../../../../index.html">Sai (Emily) Peng</a>
+      <nav class="nav-links">
+        <a href="../../../../index.html">Home</a>
+        <a href="../../../../publications.html">Publications</a>
+        <a href="../../../../awards.html">Awards</a>
+        <a href="../../../../service.html">Service</a>
+        <a href="../../../../blogs.html" class="active">Blogs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <article class="post-card">
+      <a class="back-link" href="../../../../blogs.html">Back to blogs</a>
+      <p class="kicker">keeplearning / machineLearning</p>
+      <h1>Neural Networks Explained Through ImpactEar</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-23">2026-12-23</time>
+        <div class="tags"><span>DeepLearning</span><span>NeuralNetworks</span><span>Evaluation</span><span>Earables</span></div>
+      </div>
+      <div class="post-content">
+<p><!-- DRAFT — this file is in _drafts, so it will NOT go online. When it's ready: move it to source-archive/_posts, update the date, delete these comments, then push. --></p>
+<blockquote>
+<p>ImpactEar (IMWUT 2026) turns earbud motion into foot forces with a small neural network, and its method section is packed with terms: tensors, convolution layers, batch normalisation, dropout, transposed convolutions, L1 loss, Adam, LOSO… This post goes through them one by one, using ImpactEar as the running example.</p>
+</blockquote>
+<h2 id="1-what-a-neural-network-is">1. What a neural network is</h2>
+<ul>
+<li>A neural network is a function with many adjustable numbers called <strong>weights</strong> (or <strong>parameters</strong>). It takes an input, such as sensor data, and produces an output, such as a force curve.
+</li>
+<li>It is built from <strong>layers</strong>. Each layer transforms its input a little; stacking many layers lets the network learn complicated relationships.
+</li>
+<li><strong>Training</strong> means adjusting the weights so the output gets closer to the correct answer:
+<ol>
+<li>run a batch of examples through the network;
+</li>
+<li>measure how wrong the output is with a <strong>loss function</strong>;
+</li>
+<li>compute how each weight should change to reduce the loss (<strong>backpropagation</strong>);
+</li>
+<li>update the weights with an <strong>optimiser</strong>, and repeat.
+</li></ol>
+</li>
+<li>ImpactEar's network has about <strong>270,000 parameters</strong>. Its LSTM baseline has about 2.2 million.
+</li></ul>
+<h2 id="2-the-input-understanding-the-tensor-size-25-1-12">2. The input: understanding the tensor size 25 × 1 × 12</h2>
+<p>A <strong>tensor</strong> is a multi-dimensional array. Each number in "25 × 1 × 12" is the size of one dimension:</p>
+<div style="text-align: center;">
+<img src="../../../../img/blogs/20261223/tensor_shape.png" alt="Diagram of a 25 by 12 grid of IMU samples going through the encoder-decoder and coming out as a 25 by 2 grid of left and right foot forces" width="760" style="max-width: 100%; height: auto;">
+<p><em>The input and output of ImpactEar's model for one 0.5 s window.</em></p>
+</div>
+<ul>
+<li><strong>25 = time.</strong> Each window is 0.5 s long and the IMU samples at 50 Hz: 0.5 × 50 = 25 samples, one every 20 ms.
+</li>
+<li><strong>12 = channels.</strong> At every moment, each earbud gives 3 accelerometer axes and 3 gyroscope axes: 2 × 6 = 12 numbers.
+</li>
+<li><strong>1 = an extra dimension of size 1.</strong> It adds no data; it shapes the window so it fits a 2D convolution layer. The paper doesn't explain this choice further.
+</li>
+<li><strong>Batch:</strong> during training, 16 windows are processed at once, so the model actually receives 16 × 25 × 1 × 12.
+</li>
+<li><strong>Output: 25 × 2.</strong> For each of the 25 time steps, one force value for the left foot and one for the right foot.
+</li>
+<li>Windows overlap: for treadmill data a new window starts every 0.25 s, so each moment appears in two windows (the rarer overground and jump data overlap even more, to get more training examples).
+</li></ul>
+<h2 id="3-the-building-blocks">3. The building blocks</h2>
+<h3 id="convolution-layer">Convolution layer</h3>
+<ul>
+<li>A convolution layer slides a small <strong>kernel</strong> (a short list of weights) along the signal. At each position it multiplies and adds, producing one value of a new signal called a <strong>feature map</strong>.
+</li>
+<li>The kernel's weights are learned. One kernel might learn to detect sudden impacts, another a slow rise in force, another a head rotation.
+</li>
+<li><strong>Kernel size</strong> is how many time steps the kernel looks at once. ImpactEar lists kernel sizes of 11, 5 and 3: wide kernels see slow patterns, narrow ones see sharp details.
+</li>
+<li><strong>Channels</strong> (32, 64, 128, 256 in ImpactEar's encoder) is how many different kernels a layer has, so how many different features it can detect.
+</li></ul>
+<div style="text-align: center;">
+<img src="../../../../img/blogs/20261223/convolution.png" alt="A size-3 kernel with weights minus one, zero, plus one sliding over a 25-step signal, producing an output that shows how much the signal changes at each step" width="760" style="max-width: 100%; height: auto;">
+<p><em>A hand-made kernel [−1, 0, +1] acts as a "change detector". In a real network the kernel weights are learned.</em></p>
+</div>
+<h3 id="batch-normalisation">Batch normalisation</h3>
+<ul>
+<li>Rescales each layer's outputs so they keep a stable range (about zero mean and unit variance) during training. This makes training faster and more stable.
+</li></ul>
+<h3 id="relu-activation">ReLU activation</h3>
+<ul>
+<li>ReLU keeps positive values and sets negative values to zero: max(0, x). Without such a non-linear step, a stack of layers could only learn straight-line relationships.
+</li></ul>
+<h3 id="dropout">Dropout</h3>
+<ul>
+<li>During training, randomly switches off a fraction of the values (ImpactEar uses 10% in the first layers, rising to 25%). The network can't rely on any single feature, which reduces <strong>overfitting</strong> (learning the training data by heart instead of the general pattern). Dropout is turned off when the model is used.
+</li></ul>
+<h3 id="transposed-convolution">Transposed convolution</h3>
+<ul>
+<li>The "reverse" of a convolution: it expands a compact feature map back towards the original time resolution. ImpactEar's decoder uses transposed convolutions, halving the number of channels at each step until the last one outputs 2 channels.
+</li></ul>
+<h2 id="4-encoder-decoder-networks">4. Encoder–decoder networks</h2>
+<h3 id="what-it-is">What it is</h3>
+<ul>
+<li>An <strong>encoder–decoder</strong> network has two halves. The <strong>encoder</strong> compresses the input into a compact set of features, keeping the information that matters for the task and dropping noise. The <strong>decoder</strong> expands those features into the output.
+</li>
+<li>It is used when the output is itself a signal or an image, not a single number: for example, turning a noisy signal into a clean one, or head motion into a force curve.
+</li>
+<li>It is different from an <strong>autoencoder</strong>: an autoencoder learns to reconstruct <em>its own input</em>, while ImpactEar maps IMU data to <em>force</em>. The paper calls its model an autoencoder, but "encoder–decoder" is the more accurate name.
+</li></ul>
+<h3 id="state-of-the-art">State of the art</h3>
+<ul>
+<li><strong>U-Net</strong> (originally for medical image segmentation) is the best-known encoder–decoder. It adds "skip connections" that pass fine details from the encoder directly to the decoder. The hEARt paper from the same lab used a U-Net to denoise in-ear heart sounds.
+</li>
+<li><strong>Sequence-to-sequence models</strong> (LSTMs, and now Transformers) map one sequence to another, either step by step (LSTM) or using attention over the whole sequence (Transformer).
+</li>
+<li>For force curves from wearables, both recurrent models (for example the bidirectional LSTM that Carter et al. used for insoles) and convolutional models are common. ImpactEar chose a small convolutional one because convolutions run in parallel, which makes them faster on a phone. On walking and running the LSTM baseline was about as accurate; on jumping, ImpactEar was clearly better.
+</li></ul>
+<h2 id="5-how-the-network-reconstructs-the-left-and-right-foot">5. How the network reconstructs the left and right foot</h2>
+<ul>
+<li>The decoder's <strong>last layer outputs 2 channels</strong>: channel 1 is the left foot, channel 2 the right foot.
+</li>
+<li>During training, each channel is compared with the force-plate measurement <strong>for that foot</strong>. That is how the network learns which patterns in the 12 input channels belong to which foot.
+</li>
+<li>Both earbuds go into the model together, so the network can use differences between the left and right ear.
+</li>
+<li>The hard part is walking: then both feet are on the ground at the same time, and the head mostly feels the <strong>total</strong> force. Splitting that total into left and right has to be learned from small differences between the earbuds.
+</li>
+<li>When one earbud is missing (its channels set to zero), the model still works, but it is less accurate. Using only the right earbud was worse than only the left for running. The authors think the model leans more on the left channels, which come first in the input.
+</li>
+<li>When neither foot touches the ground (the flight phase of running, or a jump), the correct output is zero for both.
+</li></ul>
+<h2 id="6-training-loss-optimiser-batches-and-epochs">6. Training: loss, optimiser, batches and epochs</h2>
+<ul>
+<li><strong>Loss function:</strong> ImpactEar uses the <strong>L1 loss</strong>, the average absolute difference between the predicted and true force curves. The common alternative, <strong>L2</strong> (mean squared error), punishes large errors much more strongly. L1 is less sensitive to occasional large errors.
+</li>
+<li><strong>Body-weight normalisation:</strong> all forces are divided by the person's body weight before training, so walking, running and jumping share one scale and the model learns shapes rather than absolute sizes.
+</li>
+<li><strong>Optimiser: Adam.</strong> It decides how much to change each weight after every batch, adapting the step size for each weight automatically. It is the most common default.
+</li>
+<li><strong>Batch size 16:</strong> the weights are updated after every 16 windows.
+</li>
+<li><strong>200 epochs:</strong> one epoch is one pass through the whole training set, so the model sees every window 200 times.
+</li>
+<li><strong>Post-processing:</strong> the overlapping window predictions are averaged into one continuous curve, then smoothed with a 10 Hz low-pass filter (see my post on filters).
+</li></ul>
+<h2 id="7-evaluating-the-model-metrics-and-loso">7. Evaluating the model: metrics and LOSO</h2>
+<table>
+<thead><tr><th>Term</th><th>What it means</th><th>Used in ImpactEar for</th></tr></thead>
+<tbody>
+<tr><td><strong>MAE</strong> (mean absolute error)</td><td>average of the absolute differences, in the original unit (N, s)</td><td>– (WalkEar uses it)</td></tr>
+<tr><td><strong>MAPE</strong> (mean absolute percentage error)</td><td>average absolute error divided by the true value, in %</td><td>gait and jump metrics (contact time, peak force, air time…)</td></tr>
+<tr><td><strong>NRMSE</strong> (normalised root mean square error)</td><td>RMSE of the whole curve divided by the curve's range (max − min), in %</td><td>the force curves: 8.6% overall</td></tr>
+<tr><td><strong>Symmetry index</strong></td><td>(left − right) / reference × 100%; here the reference is the left–right average</td><td>gait asymmetry</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Validation scheme</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><strong>LOSO</strong> (leave-one-subject-out)</td><td>train on all participants but one, test on that one, repeat for everyone, then average. ImpactEar trains on 29 and tests on 1, 30 times.</td></tr>
+<tr><td><strong>LOPO</strong> (leave-one-participant-out)</td><td>exactly the same as LOSO, just another name</td></tr>
+<tr><td><strong>k-fold cross-validation</strong></td><td>split all data into k parts and test on each part in turn. Data from the same person can end up in both training and test, so results usually look better.</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Why LOSO matters:</strong> it tests the model on a person it has never seen, which is the real situation for a new user.
+</li>
+<li><strong>One caution about NRMSE:</strong> it divides by the curve's range, so activities with larger forces (jumps, running) can get a smaller percentage for the same absolute error.
+</li></ul>
+<h2 id="8-running-the-model-on-a-phone-size-computation-and-latency">8. Running the model on a phone: size, computation and latency</h2>
+<ul>
+<li><strong>Model size:</strong> 270k parameters take about 1.03 MB. With <strong>INT8 quantisation</strong> (storing each weight in 8 bits instead of 32) it shrinks to about 0.26 MB, small enough, according to the authors, to fit an OpenEarable 2.0 with 1 MB of flash memory.
+</li>
+<li><strong>FLOPs</strong> (number of arithmetic operations) estimate how much computation one prediction needs: about 4.3 × 10⁸ according to the paper. (It says this was estimated with a 50-sample window, while the model uses 25 samples.)
+</li>
+<li><strong>How the latency was measured:</strong> they built an Android app that streams IMU data from the OpenEarable over Bluetooth and runs the model, converted to PyTorch Lite, on a <strong>Google Pixel 9</strong>. The reported <strong>9.5 ms</strong> is the average time to run the model on one window.
+</li>
+<li><strong>What that number leaves out:</strong> waiting for the 0.5 s window to fill, and the Bluetooth transfer. The delay a user would notice is therefore longer than 9.5 ms.
+</li>
+<li><strong>For comparison:</strong> WalkEar measured latency <strong>per step</strong> on an iPhone 15 Pro: 0.39 s overall, fast enough because people take a step about every 0.5 s.
+</li>
+<li><strong>To measure it myself:</strong> record a timestamp before and after the model call on the real device, repeat many times after a few warm-up runs, and report the mean (± SD) together with the device and window length.
+</li></ul>
+<h2 id="9-one-model-many-tasks">9. One model, many tasks</h2>
+<ul>
+<li>Because ImpactEar outputs a full force curve for each foot, many measures can be calculated from the same output afterwards, without training a new model for each task:
+<ul>
+<li><strong>gait metrics:</strong> contact time, peak force and impulse (all under 10% MAPE);
+</li>
+<li><strong>jump metrics:</strong> air time, take-off force and landing force (all under 10% MAPE);
+</li>
+<li><strong>gait asymmetry:</strong> the right direction for an asymmetric runner (estimated +9.6% vs a true +7.3%);
+</li>
+<li><strong>footstrike type:</strong> heel strike vs forefoot strike;
+</li>
+<li><strong>ballet,</strong> an activity it never saw in training, compared only with video.
+</li></ul>
+</li>
+<li>This is the advantage of predicting a rich output (a curve) instead of a single number: one model can serve many applications.
+</li></ul>
+<h2 id="references">References</h2>
+<ol>
+<li>J. Stuchbury-Wass et al. "ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs." <em>Proc. ACM IMWUT</em> 10(3), 2026. <a href="https://doi.org/10.1145/3831649">https://doi.org/10.1145/3831649</a>
+</li>
+<li>J. Stuchbury-Wass et al. "WalkEar: Holistic Gait Monitoring using Earables." <em>IEEE PerCom</em>, 2025. <a href="https://doi.org/10.1109/PerCom64205.2025.00029">https://doi.org/10.1109/PerCom64205.2025.00029</a>
+</li>
+<li>O. Ronneberger, P. Fischer, and T. Brox. "U-Net: Convolutional Networks for Biomedical Image Segmentation." <em>MICCAI</em>, 2015. <a href="https://arxiv.org/abs/1505.04597">https://arxiv.org/abs/1505.04597</a>
+</li></ol>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Sai (Emily) Peng</p>
+  </footer>
+</body>
+</html>

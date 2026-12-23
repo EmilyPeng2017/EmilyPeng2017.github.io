@@ -1,5 +1,21 @@
 window.BLOG_POSTS = [
   {
+    "title": "Filters for Sensor Signals: Low-pass, High-pass, Butterworth and More",
+    "date": "2026-12-23",
+    "categories": "keeplearning / signalProcessing",
+    "url": "2026/12/23/Filters-for-Sensor-Signals-2026-12-23/",
+    "image": "img/blogs/20261223/filters.png",
+    "thumb": "img/thumbs/249e5948da2a.jpg"
+  },
+  {
+    "title": "Neural Networks Explained Through ImpactEar",
+    "date": "2026-12-23",
+    "categories": "keeplearning / machineLearning",
+    "url": "2026/12/23/Neural-Networks-Explained-Through-ImpactEar-2026-12-23/",
+    "image": "img/blogs/20261223/tensor_shape.png",
+    "thumb": "img/thumbs/282c8b4a8df8.jpg"
+  },
+  {
     "title": "Paper Reading Notes — Ground Reaction Forces from Earables (WalkEar & ImpactEar)",
     "date": "2026-12-22",
     "categories": "readings / paper_notes",

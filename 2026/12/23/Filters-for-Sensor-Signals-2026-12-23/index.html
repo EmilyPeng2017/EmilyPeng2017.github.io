@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filters for Sensor Signals: Low-pass, High-pass, Butterworth and More - Sai (Emily) Peng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Fira+Sans:wght@400;500;700;800&family=Source+Code+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/blog-post.css">
+  <!-- seo:start -->
+  <meta name="description" content="Almost every wearable paper filters its signals somewhere, often in a single sentence such as &quot;a 5th-order Butterworth low-pass filter with a 10 Hz cut-off&quot;…">
+  <link rel="canonical" href="https://emilypeng2017.github.io/2026/12/23/Filters-for-Sensor-Signals-2026-12-23/">
+  <link rel="icon" href="../../../../img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sai (Emily) Peng">
+  <meta property="og:title" content="Filters for Sensor Signals: Low-pass, High-pass, Butterworth and More">
+  <meta property="og:description" content="Almost every wearable paper filters its signals somewhere, often in a single sentence such as &quot;a 5th-order Butterworth low-pass filter with a 10 Hz cut-off&quot;…">
+  <meta property="og:url" content="https://emilypeng2017.github.io/2026/12/23/Filters-for-Sensor-Signals-2026-12-23/">
+  <meta property="og:image" content="https://emilypeng2017.github.io/img/blogs/20261223/filters.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:end -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="../../../../index.html">Sai (Emily) Peng</a>
+      <nav class="nav-links">
+        <a href="../../../../index.html">Home</a>
+        <a href="../../../../publications.html">Publications</a>
+        <a href="../../../../awards.html">Awards</a>
+        <a href="../../../../service.html">Service</a>
+        <a href="../../../../blogs.html" class="active">Blogs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <article class="post-card">
+      <a class="back-link" href="../../../../blogs.html">Back to blogs</a>
+      <p class="kicker">keeplearning / signalProcessing</p>
+      <h1>Filters for Sensor Signals: Low-pass, High-pass, Butterworth and More</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-23">2026-12-23</time>
+        <div class="tags"><span>SignalProcessing</span><span>Filters</span><span>IMU</span><span>Wearables</span></div>
+      </div>
+      <div class="post-content">
+<p><!-- DRAFT — this file is in _drafts, so it will NOT go online. When it's ready: move it to source-archive/_posts, update the date, delete these comments, then push. --></p>
+<blockquote>
+<p>Almost every wearable paper filters its signals somewhere, often in a single sentence such as "a 5th-order Butterworth low-pass filter with a 10 Hz cut-off". While reading WalkEar and ImpactEar I realised I wanted to understand those sentences properly. This post collects the filters I keep meeting: what each one does, when to use it, and how the two papers use them.</p>
+</blockquote>
+<h2 id="1-what-is-a-filter">1. What is a filter?</h2>
+<ul>
+<li>A signal can be seen as a mix of <strong>slow</strong> and <strong>fast</strong> components. Slow changes are <strong>low frequencies</strong>, fast changes are <strong>high frequencies</strong>. For example, in an IMU signal from walking, the step rhythm is around 1–2 Hz, sensor drift is far below 1 Hz, and vibration and noise are at higher frequencies.
+</li>
+<li>A <strong>filter</strong> keeps some frequencies and removes others.
+</li>
+<li>The <strong>cut-off frequency</strong> is the border between "kept" and "removed".
+</li>
+<li><strong>Sampling limit (Nyquist):</strong> a signal sampled at <em>fs</em> can only contain frequencies up to half of <em>fs</em>. At 50 Hz, nothing above 25 Hz exists in the data, so a filter can only work below 25 Hz.
+</li></ul>
+<h2 id="2-low-pass-vs-high-pass">2. Low-pass vs high-pass</h2>
+<h3 id="what-they-are">What they are</h3>
+<ul>
+<li>A <strong>low-pass filter</strong> lets <em>low</em> frequencies pass and removes high ones. It <strong>smooths</strong> the signal: noise and vibration disappear, the overall shape stays.
+</li>
+<li>A <strong>high-pass filter</strong> does the opposite: it removes slow changes such as <strong>drift and offsets</strong>, and keeps the fast parts.
+</li></ul>
+<div style="text-align: center;">
+<img src="../../../../img/blogs/20261223/filters.png" alt="A gait-like signal with drift and noise, its low-pass and high-pass filtered versions, and the frequency responses of Butterworth filters of order 1, 2 and 5" width="760" style="max-width: 100%; height: auto;">
+<p><em>A made-up gait-like signal (steps + slow drift + fast noise), filtered both ways, and the frequency response of Butterworth filters.</em></p>
+</div>
+<h3 id="rule-of-thumb">Rule of thumb</h3>
+<ul>
+<li>Use a <strong>low-pass</strong> filter when you care about the <em>shape</em> of a signal: forces, posture, slow movements.
+</li>
+<li>Use a <strong>high-pass</strong> filter when you need to remove drift: before integrating acceleration, or to remove gravity or a constant offset.
+</li></ul>
+<h2 id="3-band-pass-and-band-stop-notch">3. Band-pass and band-stop (notch)</h2>
+<ul>
+<li>A <strong>band-pass filter</strong> keeps only a range of frequencies, for example 1–4 Hz to keep the step rhythm or a breathing or heart-rate band. It is a low-pass and a high-pass combined.
+</li>
+<li>A <strong>band-stop filter</strong> removes one range and keeps everything else. A very narrow band-stop is called a <strong>notch filter</strong>; the classic example is removing 50 Hz mains interference from ECG or EMG.
+</li></ul>
+<div style="text-align: center;">
+<img src="../../../../img/blogs/20261223/filter_types.png" alt="Frequency responses of low-pass, high-pass, band-pass and notch filters; Butterworth, Chebyshev, elliptic and Bessel low-pass filters compared; and moving-average, median and Savitzky–Golay smoothing on a spiky signal" width="760" style="max-width: 100%; height: auto;">
+<p><em>(a) The four filter types. (b) Four designs of the same low-pass filter. (c) Three smoothing filters on a noisy signal with spikes.</em></p>
+</div>
+<h2 id="4-filter-designs-butterworth-chebyshev-elliptic-and-bessel">4. Filter designs: Butterworth, Chebyshev, elliptic and Bessel</h2>
+<p>"Low-pass" says <em>what</em> is removed; the design family says <em>how</em> the filter behaves around the cut-off.</p>
+<h3 id="butterworth">Butterworth</h3>
+<ul>
+<li>Its passband is <strong>maximally flat</strong>: frequencies below the cut-off pass almost unchanged, with no ripples. That's why it is the default in biomechanics and gait analysis.
+</li>
+<li>At the cut-off the gain is 0.707 (−3 dB), meaning the amplitude is reduced by about 30%.
+</li>
+<li>The <strong>order</strong> sets how steep the transition is. Each extra order makes it steeper (−20 dB per decade per order).
+</li>
+<li>In Python: <code>b, a = scipy.signal.butter(5, 10, btype="low", fs=50)</code>, then <code>y = scipy.signal.filtfilt(b, a, x)</code>.
+</li></ul>
+<h3 id="the-alternatives">The alternatives</h3>
+<table>
+<thead><tr><th>Design</th><th>Strength</th><th>Weakness</th></tr></thead>
+<tbody>
+<tr><td><strong>Butterworth</strong></td><td>flat passband, no ripples</td><td>moderate steepness</td></tr>
+<tr><td><strong>Chebyshev type I</strong></td><td>steeper for the same order</td><td>ripples in the passband</td></tr>
+<tr><td><strong>Chebyshev type II</strong></td><td>steep, flat passband</td><td>ripples in the stopband</td></tr>
+<tr><td><strong>Elliptic</strong></td><td>steepest of all</td><td>ripples in both bands</td></tr>
+<tr><td><strong>Bessel</strong></td><td>keeps the timing and shape of pulses best</td><td>the least steep</td></tr>
+</tbody></table>
+<h2 id="5-phase-delay-and-zero-phase-filtering">5. Phase delay and zero-phase filtering</h2>
+<ul>
+<li>Most filters shift the signal slightly in time (<strong>phase delay</strong>). For gait events, a shift of a few samples can move a detected heel strike.
+</li>
+<li><strong>Offline</strong>, the usual fix is to filter forward and then backward (<code>filtfilt</code> in Python, MATLAB and SciPy). The two delays cancel, and the effective order doubles.
+</li>
+<li><strong>In real time</strong> this isn't possible, because you can't filter "backwards" into the future. Then you choose a low order, or a design like Bessel, and accept a small delay.
+</li></ul>
+<h2 id="6-fir-vs-iir">6. FIR vs IIR</h2>
+<ul>
+<li><strong>IIR filters</strong> (Butterworth, Chebyshev, elliptic, Bessel) feed their output back into themselves. They are efficient, with only a few coefficients, but their phase delay depends on the frequency.
+</li>
+<li><strong>FIR filters</strong> use only a weighted window of input samples. They are always stable and can have a perfectly linear phase (every frequency delayed equally), but they need many more coefficients for a sharp cut-off.
+</li>
+<li>For small wearables, IIR filters are popular because they need little memory and computation.
+</li></ul>
+<h2 id="7-simple-smoothing-filters">7. Simple smoothing filters</h2>
+<ul>
+<li><strong>Moving average:</strong> replaces each sample by the mean of its neighbours. Simple, but it flattens peaks.
+</li>
+<li><strong>Median filter:</strong> replaces each sample by the median of its neighbours. Excellent for removing <strong>single spikes</strong> (outliers) while keeping sharp edges.
+</li>
+<li><strong>Savitzky–Golay filter:</strong> fits a small polynomial in a sliding window. It smooths noise but keeps <strong>peak heights and shapes</strong> better than a moving average, which is useful for force peaks.
+</li></ul>
+<h2 id="8-filters-for-combining-sensors-complementary-and-kalman">8. Filters for combining sensors: complementary and Kalman</h2>
+<ul>
+<li>A <strong>complementary filter</strong> estimates orientation from an IMU by combining a <strong>high-passed</strong> gyroscope (accurate for fast changes, but it drifts) with a <strong>low-passed</strong> accelerometer (stable over time, but noisy).
+</li>
+<li>A <strong>Kalman filter</strong> does this in a statistically optimal way: it predicts the next state from a model and corrects it with each new measurement, weighting each by how much it can be trusted.
+</li></ul>
+<h2 id="9-how-walkear-and-impactear-use-filters">9. How WalkEar and ImpactEar use filters</h2>
+<table>
+<thead><tr><th>Where</th><th>Filter</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>WalkEar, left/right step detection</td><td>low-pass, 5 Hz</td><td>remove fast noise, keep the slow left–right lean</td></tr>
+<tr><td>WalkEar, toe-off detection</td><td>Butterworth low-pass, 2 Hz</td><td>strongly smooth the vertical jerk signal</td></tr>
+<tr><td>WalkEar, force ground truth</td><td>low-pass, 50 Hz</td><td>clean the 1000 Hz force-plate data</td></tr>
+<tr><td>WalkEar, vertical displacement</td><td><strong>high-pass</strong> between the two integrations</td><td>remove drift: integrating acceleration twice makes tiny offsets grow into large errors</td></tr>
+<tr><td>ImpactEar, force ground truth (treadmill)</td><td>low-pass, 15 Hz</td><td>remove treadmill vibration</td></tr>
+<tr><td>ImpactEar, IMU input</td><td>low-pass, same cut-off as the ground truth</td><td>make input and target equally smooth</td></tr>
+<tr><td>ImpactEar, model output</td><td>Butterworth low-pass, 5th order, 10 Hz</td><td>smooth edge effects where prediction windows are joined</td></tr>
+</tbody></table>
+<p><strong>One side effect worth noticing:</strong> because ImpactEar's ground truth is low-passed at 15 Hz, the sharpest part of the impact peak is never evaluated. The authors explain that this is also why sampling at 25 Hz worked as well as 50 Hz. A filter choice can quietly change what an accuracy number means.</p>
+<h2 id="10-how-to-choose-a-filter">10. How to choose a filter</h2>
+<ol>
+<li><strong>Decide what you want to keep:</strong> the shape (low-pass), changes without drift (high-pass), one rhythm (band-pass), or everything except one interference (notch).
+</li>
+<li><strong>Pick the cut-off from the signal:</strong> look at a frequency spectrum, or use values from similar studies. Gait forces are often low-passed around 10–20 Hz.
+</li>
+<li><strong>Start with a Butterworth of order 2–4</strong>, filtered forward and backward if you work offline.
+</li>
+<li><strong>Use a median filter first</strong> if the data has spikes.
+</li>
+<li><strong>Report everything:</strong> type, order, cut-off, and whether it was zero-phase, so others can repeat it.
+</li></ol>
+<h2 id="references">References</h2>
+<ol>
+<li>J. Stuchbury-Wass et al. "WalkEar: Holistic Gait Monitoring using Earables." <em>IEEE PerCom</em>, 2025. <a href="https://doi.org/10.1109/PerCom64205.2025.00029">https://doi.org/10.1109/PerCom64205.2025.00029</a>
+</li>
+<li>J. Stuchbury-Wass et al. "ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs." <em>Proc. ACM IMWUT</em> 10(3), 2026. <a href="https://doi.org/10.1145/3831649">https://doi.org/10.1145/3831649</a>
+</li>
+<li>SciPy signal processing documentation. <a href="https://docs.scipy.org/doc/scipy/reference/signal.html">https://docs.scipy.org/doc/scipy/reference/signal.html</a>
+</li></ol>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Sai (Emily) Peng</p>
+  </footer>
+</body>
+</html>
