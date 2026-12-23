@@ -78,8 +78,8 @@ function renderMarkdown(markdown) {
 
   const out = [];
   let paragraph = [];
-  let listOpen = false;
-  let orderedListOpen = false;
+  // Open lists, innermost last: { indent, type: "ul" | "ol" }. Supports nested lists.
+  const listStack = [];
   let quoteOpen = false;
   let table = [];
 
@@ -90,14 +90,7 @@ function renderMarkdown(markdown) {
     }
   };
   const flushList = () => {
-    if (listOpen) {
-      out.push("</ul>");
-      listOpen = false;
-    }
-    if (orderedListOpen) {
-      out.push("</ol>");
-      orderedListOpen = false;
-    }
+    while (listStack.length) out.push(`</li></${listStack.pop().type}>`);
   };
   const flushQuote = () => {
     if (quoteOpen) {
@@ -153,32 +146,30 @@ function renderMarkdown(markdown) {
       out.push(`<p>${inline(trimmed.replace(/^>\s?/, ""))}</p>`);
       continue;
     }
-    const list = trimmed.match(/^[-*]\s+(.+)$/);
-    if (list) {
-      flushParagraph(); flushQuote();
-      if (orderedListOpen) {
-        out.push("</ol>");
-        orderedListOpen = false;
-      }
-      if (!listOpen) {
-        out.push("<ul>");
-        listOpen = true;
-      }
-      out.push(`<li>${inline(list[1])}</li>`);
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      flushParagraph(); flushList(); flushQuote();
+      out.push("<hr>");
       continue;
     }
-    const orderedList = trimmed.match(/^\d+\.\s+(.+)$/);
-    if (orderedList) {
+    const item = line.match(/^(\s*)([-*]|\d+\.)\s+(.+)$/);
+    if (item) {
       flushParagraph(); flushQuote();
-      if (listOpen) {
-        out.push("</ul>");
-        listOpen = false;
+      const indent = item[1].replace(/\t/g, "    ").length;
+      const type = /\d/.test(item[2]) ? "ol" : "ul";
+      while (listStack.length && indent < listStack[listStack.length - 1].indent) {
+        out.push(`</li></${listStack.pop().type}>`);
       }
-      if (!orderedListOpen) {
-        out.push("<ol>");
-        orderedListOpen = true;
+      const top = listStack[listStack.length - 1];
+      if (!top || indent > top.indent) {
+        out.push(`<${type}>`);
+        listStack.push({ indent, type });
+      } else if (top.type !== type) {
+        out.push(`</li></${top.type}><${type}>`);
+        top.type = type;
+      } else {
+        out.push("</li>");
       }
-      out.push(`<li>${inline(orderedList[1])}</li>`);
+      out.push(`<li>${taskBox(inline(item[3]))}`);
       continue;
     }
     paragraph.push(trimmed);
@@ -186,6 +177,13 @@ function renderMarkdown(markdown) {
 
   flushParagraph(); flushList(); flushQuote(); flushTable();
   return out.join("\n");
+}
+
+// "[ ] task" / "[x] task" at the start of a list item -> checkbox
+function taskBox(html) {
+  return html
+    .replace(/^\[ \]\s+/, '<input type="checkbox" disabled> ')
+    .replace(/^\[[xX]\]\s+/, '<input type="checkbox" checked disabled> ');
 }
 
 function inline(text) {
