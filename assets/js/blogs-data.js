@@ -1,5 +1,13 @@
 window.BLOG_POSTS = [
   {
+    "title": "Paper Reading Notes — Ground Reaction Forces from Earables (WalkEar & ImpactEar)",
+    "date": "2026-12-22",
+    "categories": "readings / paper_notes",
+    "url": "2026/12/22/Paper-Reading-Notes-2026-12-22/",
+    "image": "img/blogs/20261222/walkear_workflow.png",
+    "thumb": "img/thumbs/13668e02892a.jpg"
+  },
+  {
     "title": "TechSANS: An X-Ray of a Digital Phenotyping Study",
     "date": "2026-12-01",
     "categories": "keeplearning / seminars",

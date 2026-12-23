@@ -25,6 +25,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Build step: turns new or edited posts in source-archive/_posts into pages,
+      # then refreshes the blog list, thumbnails and share tags (same as publish.bat).
+      # So pushing just the Markdown and images is enough.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Python (for thumbnails)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Build new or edited posts
+        run: node tools/publish.mjs
+
       - name: Remove non-site folders
         run: |
           rm -rf .git

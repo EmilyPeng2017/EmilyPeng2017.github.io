@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Reading Notes — Ground Reaction Forces from Earables (WalkEar & ImpactEar) - Sai (Emily) Peng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Fira+Sans:wght@400;500;700;800&family=Source+Code+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/blog-post.css">
+  <!-- seo:start -->
+  <meta name="description" content="These two papers are part of a series of works by Stuchbury-Wass et al. on using earable IMUs to estimate gait parameters and ground reaction forces (GRFs)…">
+  <link rel="canonical" href="https://emilypeng2017.github.io/2026/12/22/Paper-Reading-Notes-2026-12-22/">
+  <link rel="icon" href="../../../../img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sai (Emily) Peng">
+  <meta property="og:title" content="Paper Reading Notes — Ground Reaction Forces from Earables (WalkEar &amp; ImpactEar)">
+  <meta property="og:description" content="These two papers are part of a series of works by Stuchbury-Wass et al. on using earable IMUs to estimate gait parameters and ground reaction forces (GRFs)…">
+  <meta property="og:url" content="https://emilypeng2017.github.io/2026/12/22/Paper-Reading-Notes-2026-12-22/">
+  <meta property="og:image" content="https://emilypeng2017.github.io/img/blogs/20261222/walkear_workflow.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:end -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="../../../../index.html">Sai (Emily) Peng</a>
+      <nav class="nav-links">
+        <a href="../../../../index.html">Home</a>
+        <a href="../../../../publications.html">Publications</a>
+        <a href="../../../../awards.html">Awards</a>
+        <a href="../../../../service.html">Service</a>
+        <a href="../../../../blogs.html" class="active">Blogs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <article class="post-card">
+      <a class="back-link" href="../../../../blogs.html">Back to blogs</a>
+      <p class="kicker">readings / paper_notes</p>
+      <h1>Paper Reading Notes — Ground Reaction Forces from Earables (WalkEar & ImpactEar)</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-22">2026-12-22</time>
+        <div class="tags"><span>ReadingNotes</span><span>Earables</span><span>Gait</span><span>GroundReactionForce</span><span>IMU</span></div>
+      </div>
+      <div class="post-content">
+<blockquote>
+<p>These two papers are part of a series of works by Stuchbury-Wass et al. on using earable IMUs to estimate gait parameters and ground reaction forces (GRFs). The first paper, WalkEar (PerCom 2025), focuses on holistic gait monitoring, while the second paper, ImpactEar (IMWUT 2026), extends the approach to estimate GRFs across multiple activities.</p>
+</blockquote>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead><tr><th></th><th>Paper 1</th><th>Paper 2</th></tr></thead>
+<tbody>
+<tr><td><strong>Title</strong></td><td>WalkEar: Holistic Gait Monitoring using Earables</td><td>ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs</td></tr>
+<tr><td><strong>Authors</strong></td><td>J. Stuchbury-Wass, Y. Liu, K.-J. Butkow, J. Carter, Q. Yang, M. Ciliberto, E. Preatoni, D. Ma, C. Mascolo</td><td>J. Stuchbury-Wass, M. Ciliberto, Q. Yang, K.-J. Butkow, Y. Liu, T. Röddiger, E. Preatoni, D. Ma, C. Mascolo</td></tr>
+<tr><td><strong>Venue / year</strong></td><td>IEEE PerCom 2025</td><td>Proc. ACM IMWUT (UbiComp), Vol. 10, No. 3, 2026</td></tr>
+<tr><td><strong>Problem</strong></td><td>Wearable gait tools measure only a few parameters; no holistic walking gait tracking from everyday devices</td><td>Earable GRF estimation so far covers a single activity (walking *or* running), never several</td></tr>
+<tr><td><strong>Approach</strong></td><td>Detect gait events from earbud IMUs, derive temporal/spatial parameters, and estimate kinetic values (Gaussian-process regression) and the vertical GRF curve (gradient-boosting regression)</td><td>Treat the head as a proxy for the body's centre of mass; bilateral earable IMUs + a lightweight encoder–decoder estimate left/right GRF curves for walking, running and jumping</td></tr>
+<tr><td><strong>Data / setup</strong></td><td>13 participants; custom earphones with 6-axis IMUs; instrumented treadmill + force plates; >18,000 steps</td><td>30 participants; OpenEarable v1.4 (BMX160 IMU, 50 Hz); Bertec instrumented treadmill + Kistler force plates; public dataset ImpactEarDS</td></tr>
+<tr><td><strong>Key result</strong></td><td>MAPE 5.1% (spatio-temporal), 2.0% (kinetic); vGRF NRMSE 5.3%</td><td>GRF NRMSE 8.6%; 9.5 ms latency on a phone</td></tr>
+<tr><td><strong>Link</strong></td><td><a href="https://doi.org/10.1109/PerCom64205.2025.00029">doi:10.1109/PerCom64205.2025.00029</a></td><td><a href="https://doi.org/10.1145/3831649">doi:10.1145/3831649</a></td></tr>
+</tbody></table>
+<h2 id="paper-notes">Paper notes</h2>
+<h3 id="1-walkear-holistic-gait-monitoring-using-earables-percom-2025">1. WalkEar: Holistic Gait Monitoring using Earables (PerCom 2025)</h3>
+<p><strong>In one sentence:</strong> WalkEar uses earbud IMUs to detect gait events and simultaneously measure temporal, spatial and kinetic gait parameters, as well as their left–right asymmetries.</p>
+<h4 id="problem-motivation">Problem & motivation</h4>
+<ul>
+<li>Existing wearable gait systems fail to offer a comprehensive view of an individual's gait traits when their pathology is unknown or changing, or a general assessment is required.
+</li>
+<li>Shoe-, ankle-, leg- and hip-mounted IMUs are not widely available, are expensive single-purpose devices, and can be uncomfortable or socially awkward to wear.
+</li>
+<li>Smartwatches are everyday devices, but arm swing strongly interferes with the gait signal.
+</li>
+<li>Earbuds are a good alternative: people already wear them, there are two of them placed centrally and symmetrically (one per side), and the head is very stable during walking.
+</li>
+<li>Earlier earable work only estimated temporal parameters (e.g., EarGait). WalkEar is the first to estimate kinetic parameters and the full vGRF curve from earbuds.
+</li></ul>
+<h4 id="method-system">Method / system</h4>
+<div style="text-align: center;">
+<img src="../../../../img/blogs/20261222/walkear_workflow.png" alt="WalkEar workflow: earbud IMU pre-processing, gait segmentation into steps, then temporal, spatial, kinetic and vGRF-curve branches, and left–right asymmetry" width="760" style="max-width: 100%; height: auto;">
+<p><em>WalkEar workflow (redrawn from Fig. 3 of the paper).</em></p>
+</div>
+<h4 id="experiments">Experiments</h4>
+<ul>
+<li><strong>Dataset / participants:</strong> 13 healthy participants (9 male, 4 female; mean age 29, mean weight 73 kg), all in running shoes. 130 min of treadmill data plus 39 min of force-plate data, over 18,000 steps.
+</li>
+<li><strong>Setup / hardware:</strong> 3D-printed earbuds with an MPU6050 6-axis IMU. 5 min walking at 3 km/h and 5 min at 5 km/h on a Bertec instrumented treadmill (1000 Hz), then 3 min of free walking over 4 floor force plates. Vertical displacement ground truth came from a Qualisys motion-capture system.
+</li>
+<li><strong>Metrics:</strong> MAE and MAPE for the gait parameters, symmetry index for asymmetry, NRMSE and correlation for the vGRF curve.
+</li>
+<li><strong>Validation:</strong> mostly leave-one-subject-out (LOSO), so the test person is always unseen. 5-fold and per-user validation were added only to compare with related work.
+</li>
+<li><strong>Baselines:</strong> reported results of earlier earable work (EarGait, the e-AR sensor studies) and EarGait re-implemented on their own dataset; IMUs on the trunk, hips and feet (Jiang et al.) for the vGRF curve.
+</li></ul>
+<h4 id="results">Results</h4>
+<ul>
+<li><strong>Temporal:</strong> cadence 2.1% MAPE (about 2 steps/min), stride time 1.0%, stance time 3.1%, swing time 5.1%. Toe-off is harder to detect than heel strike.
+</li>
+<li><strong>Spatial:</strong> vertical displacement error of 1.9 mm (2.7%). Without the orientation correction, the error rises to 12.2%.
+</li>
+<li><strong>Kinetic:</strong> all four values below 4% MAPE (WA force 2.1%, PO force 1.3%, loading rate 3.7%, impulse 0.7%).
+</li>
+<li><strong>vGRF curve:</strong> NRMSE 5.3% (LOSO), better than hip- and foot-mounted IMUs in related work.
+</li>
+<li><strong>Asymmetry:</strong> the left–right direction was always correct, even for small asymmetries.
+</li>
+<li><strong>Robustness:</strong>
+<ul>
+<li>Free walking on force plates: only +1.6% (temporal) and +2.1% (kinetic) MAPE compared with the treadmill.
+</li>
+<li>Stop-and-go: +7.3% and +5.6%, with errors mostly in the first few steps.
+</li>
+<li>Flat shoes instead of running shoes: kinetic error 3.3% vs 2.5% (tested on one participant only).
+</li>
+<li>At 20 Hz sampling, the worst error is 9% (swing time).
+</li>
+<li>Two earbuds are clearly better than one.
+</li></ul>
+</li>
+<li><strong>On a phone (iPhone 15 Pro):</strong> 0.39 s latency per step, so it runs in real time; 12% battery in 30 min, mostly from the vGRF curve model.
+</li></ul>
+<h4 id="strengths">Strengths</h4>
+<ul>
+<li>One system for temporal, spatial and kinetic parameters plus asymmetry, using devices people already own.
+</li>
+<li>Strict LOSO evaluation that tests on unseen people, plus several realistic checks (free walking, stop-and-go, footwear, sampling rate, sensor drift).
+</li>
+<li>Uses both earbuds and shows they help, while each one also works on its own.
+</li>
+<li>Runs in real time on a phone.
+</li></ul>
+<h4 id="limitations-open-questions">Limitations & open questions</h4>
+<ul>
+<li>Walking only; healthy, young participants only (13 people); no pathological gait.
+</li>
+<li>The vGRF model is described as gradient-boosting regression in Section III-D but as a "sequence-to-sequence model" in the power analysis; it's not clear which one runs on the phone.
+</li>
+<li>Kinetic parameters get worse outside the treadmill (a distribution shift), and footwear was tested on only one participant.
+</li>
+<li>Insoles are rejected as in-the-wild ground truth because their error is similar to WalkEar's own. That makes sense for absolute accuracy, but the cited study (Cramer et al., Sensors 2022) tested a <strong>capacitive</strong> insole (Moticon Insole3), not force-sensitive-resistor insoles, and reported bias at discrete points rather than full-curve error. Insoles could still serve as a *relative* reference outside the lab.
+</li></ul>
+<h4 id="relevance-to-my-research">Relevance to my research</h4>
+<ul>
+<li>A direct comparison point for my smart-insole work: WalkEar's kinetic values (about 2% MAPE) and vGRF curve (5.3% NRMSE) are the numbers an insole system should beat.
+</li>
+<li>Their in-the-wild problem — no portable ground truth — is exactly where a validated insole could help.
+</li>
+<li>Earbuds + insoles together could combine the head's view of whole-body motion with the foot's direct pressure measurement.
+</li></ul>
+<hr>
+<h3 id="2-impactear-cross-activity-ground-reaction-force-estimation-using-earable-imus-imwut-2026">2. ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs (IMWUT 2026)</h3>
+<p><strong>In one sentence:</strong> ImpactEar uses a pair of earbud IMUs and one small neural network to reconstruct left- and right-foot vGRF curves across walking, running and jumping, in real time on a phone.</p>
+<h4 id="problem-motivation">Problem & motivation</h4>
+<ul>
+<li>Force plates are accurate but expensive and stuck in the lab; leg- or foot-mounted devices need special hardware.
+</li>
+<li>Wrist sensors suffer from arm swing, and earlier earable work (including WalkEar) only handled a single activity.
+</li>
+<li>Research question: can one model estimate GRFs across different activities using only a pair of earbud IMUs?
+</li>
+<li>Three challenges:
+<ol>
+<li>GRF curves differ a lot between activities in shape, height and duration.
+</li>
+<li>The head moves on its own (neck rotation, posture), and while walking it mostly reflects the <strong>sum</strong> of both feet, so splitting left from right is hard.
+</li>
+<li>Earbuds and phones have limited computing resources.
+</li></ol>
+</li>
+<li>Telling the activities apart is easy (walking vs running can already be classified from earbud IMUs). The hard part is estimating the full force curve under each foot, sample by sample.
+</li></ul>
+<h4 id="key-idea">Key idea</h4>
+<ul>
+<li>Treat the head as a proxy for the body's centre of mass: a "force plate at the head".
+</li>
+<li>Use <strong>both</strong> earbuds, accelerometer <strong>and</strong> gyroscope, so the model can separate impacts from head rotations.
+</li>
+<li>Scale all forces to body weight and train <strong>one</strong> model on all activities, with 0.5 s windows for context. There is no step detection, so it also works for jumps.
+</li></ul>
+<h4 id="method-system">Method / system</h4>
+<ol>
+<li>Low-pass filter the 50 Hz IMU data, stack left and right (12 channels), and cut it into 0.5 s windows (25 × 12).
+</li>
+<li>A convolutional encoder–decoder (about 270k parameters) maps each window to two curves, one per foot.
+</li>
+<li>Average the overlapping windows and smooth with a 10 Hz low-pass filter.
+</li></ol>
+<div style="text-align: center;">
+<img src="../../../../img/blogs/20261222/impactear_workflow.png" alt="ImpactEar workflow: left and right earbud IMU windows go through a convolutional encoder–decoder that outputs left and right foot vGRF curves" width="760" style="max-width: 100%; height: auto;">
+<p><em>ImpactEar workflow (redrawn from Fig. 4 and Section 4 of the paper).</em></p>
+</div>
+<h4 id="experiments">Experiments</h4>
+<ul>
+<li><strong>Dataset / participants:</strong> 30 healthy participants (18 male, 12 female; mean age 28, mean weight 74 kg). Over 6.5 hours of data, released as <strong>ImpactEarDS</strong> on Kaggle (MIT license). It includes 3D GRF, moments and centre of pressure.
+</li>
+<li><strong>Setup / hardware:</strong> OpenEarable v1.4 (Bosch BMX160 IMU, 50 Hz) held with a headband.
+<ul>
+<li>Bertec treadmill: walking at 3 and 5 km/h and three running speeds, 4 min each.
+</li>
+<li>Kistler floor force plates: overground walking, running and a jump protocol (counter-movement jumps, front jumps, single-leg jumps, a 60 s exertion set).
+</li>
+<li>Footwear not controlled.
+</li></ul>
+</li>
+<li><strong>Metrics:</strong> NRMSE for the curves (RMSE divided by the range of the true curve); MAPE for gait and jump metrics; symmetry index.
+</li>
+<li><strong>Validation:</strong> leave-one-subject-out (train on 29, test on 1).
+</li>
+<li><strong>Baselines:</strong>
+<ul>
+<li>the mean ground truth per activity;
+</li>
+<li>linear regression;
+</li>
+<li>an LSTM adapted from an insole study (Carter et al.);
+</li>
+<li>reported results of WalkEar and of sacrum, leg and insole systems.
+</li></ul>
+</li></ul>
+<h4 id="results">Results</h4>
+<ul>
+<li><strong>Overall:</strong> NRMSE 8.6% (SD 3.9%). Walking 6.3% (best 5.2% at 5 km/h), running 9.6%, jumping 9.6%. Per participant it ranges from 4.5% to 16%, and some single runs exceed 20%.
+</li>
+<li><strong>Table 3 (treadmill only):</strong>
+<ul>
+<li>ImpactEar: walking 5.8%, running 8.5%, jumping 9.6%.
+</li>
+<li>The LSTM baseline is close: 6.1%, <strong>8.3%</strong> and 12.1%. It is slightly better on running and clearly worse on jumping.
+</li>
+<li>WalkEar is listed at <strong>5.1%</strong> for walking, lower than ImpactEar's 5.8%.
+</li></ul>
+</li>
+<li><strong>On a phone (Pixel 9):</strong> 9.5 ms per window; 270k parameters (about 1 MB, or 0.26 MB if quantised to INT8).
+</li>
+<li><strong>Real life:</strong>
+<ul>
+<li>25 Hz works as well as 50 Hz.
+</li>
+<li>One earbud is worse but still close for walking.
+</li>
+<li>Softer surfaces (foam, grass) are worse.
+</li>
+<li>Music, head movements and speaking make no clear difference.
+</li></ul>
+</li>
+<li><strong>Downstream:</strong>
+<ul>
+<li>gait metrics (contact time, peak force, impulse) and jump metrics (air time, take-off and landing force) all under 10% MAPE;
+</li>
+<li>step counting 100% correct in the lab;
+</li>
+<li>an asymmetric runner detected in the right direction (+9.6% vs a true +7.3%);
+</li>
+<li>footstrike type mostly correct;
+</li>
+<li>qualitative results on ballet, an activity it never saw.
+</li></ul>
+</li></ul>
+<h4 id="strengths">Strengths</h4>
+<ul>
+<li>One model for walking, running and jumping, with no step detection, and it even gives sensible output for an unseen activity (ballet).
+</li>
+<li>A much larger dataset than WalkEar (30 vs 13 people), and it is <strong>public</strong>, with force-plate ground truth, including centre of pressure.
+</li>
+<li>Small and fast enough for a phone (about 10× fewer parameters than the LSTM).
+</li>
+<li>Many realistic checks: sampling rate, one earbud, surfaces, music, head and facial movement.
+</li></ul>
+<h4 id="limitations-open-questions">Limitations & open questions</h4>
+<ul>
+<li><strong>Accuracy:</strong> worse than insole-based methods (3.2% NRMSE vs 8.5% for running), which the authors admit, yet the related-work section calls insole GRF "not accurate" (0.8–8.8%).
+</li>
+<li><strong>Comparison with WalkEar:</strong> the text claims ImpactEar beats WalkEar on walking, but Table 3 shows WalkEar lower (5.1 vs 5.8). The 5.1 also looks like WalkEar's spatio-temporal MAPE rather than its vGRF NRMSE (5.3%). And WalkEar was not retrained on ImpactEarDS, so it isn't a head-to-head comparison.
+</li>
+<li><strong>Baselines:</strong> the strongest one (the LSTM) is close except for jumping; the other two are weak.
+</li>
+<li><strong>Missing comparison:</strong> no comparison with a simpler design that classifies the activity first and then uses a specialist model per activity. Transitions between activities (walking into running) were not tested.
+</li>
+<li><strong>Smoothed ground truth:</strong> the force data is low-passed at 15 Hz, so the sharpest impact peaks are not evaluated. This is also why 25 Hz works as well as 50 Hz.
+</li>
+<li><strong>NRMSE</strong> divides by the curve's range, so activities with bigger forces (jumps) look better as a percentage.
+</li>
+<li><strong>No orientation correction:</strong> WalkEar showed this matters (vertical displacement error went from 2.7% to 12.2% without it). The authors suggest adding it as future work; loose earbud fit probably explains the outliers.
+</li>
+<li><strong>Healthy participants only;</strong> surfaces and music were tested on subsets only.
+</li>
+<li><strong>Small inconsistencies:</strong>
+<ul>
+<li>it is called an "autoencoder", although it maps IMU data to force rather than reconstructing its own input;
+</li>
+<li>three kernel sizes are listed for four conv layers;
+</li>
+<li>"dense layers" are mentioned, but the architecture uses convolutions;
+</li>
+<li>the reported power of 14 µW for radio + CPU seems very low for a phone streaming Bluetooth.
+</li></ul>
+</li></ul>
+<h4 id="relevance-to-my-research">Relevance to my research</h4>
+<ul>
+<li>ImpactEarDS has force-plate GRF <strong>and centre of pressure</strong>. The authors themselves suggest using it to validate insole methods, so it could be useful for my plantar-pressure work.
+</li>
+<li>Insole methods (around 3% NRMSE) are still the accuracy reference. A well-validated smart insole could provide the portable ground truth that earable systems lack outside the lab.
+</li>
+<li>An insole can measure things the head cannot: centre of pressure, heel vs forefoot loading and pressure distribution. Earbuds could add whole-body context.
+</li></ul>
+<hr>
+<h2 id="comparing-the-two">Comparing the two</h2>
+<ul>
+<li><strong>Where they agree:</strong>
+<ul>
+<li>Same group and same idea: the head, through two earbuds, carries enough information to estimate ground reaction forces.
+</li>
+<li>Both use force plates and instrumented treadmills as ground truth, LOSO evaluation and body-weight normalisation.
+</li>
+<li>Both show that two earbuds beat one and that lower sampling rates (20–25 Hz) are acceptable.
+</li></ul>
+</li>
+<li><strong>Where they differ:</strong>
+<ul>
+<li><strong>Scope:</strong> walking only vs walking, running and jumping.
+</li>
+<li><strong>Pipeline:</strong> WalkEar is a chain of hand-designed steps (gait events, then segmentation, then separate models per parameter). ImpactEar is a single learned encoder–decoder on sliding windows, with no step detection.
+</li>
+<li><strong>Outputs:</strong> WalkEar gives temporal, spatial and kinetic parameters plus the vGRF curve. ImpactEar gives left and right vGRF curves and derives metrics from them afterwards.
+</li>
+<li><strong>Data:</strong> 13 vs 30 participants; custom earbuds vs OpenEarable; a private vs a public dataset.
+</li>
+<li><strong>Accuracy on walking:</strong> WalkEar is slightly better (5.3% vs about 5.8% NRMSE), but on different datasets.
+</li></ul>
+</li>
+<li><strong>Which to cite for what:</strong>
+<ul>
+<li><strong>WalkEar:</strong> holistic walking gait analysis from earbuds (temporal, spatial and kinetic parameters, asymmetry) and orientation correction.
+</li>
+<li><strong>ImpactEar:</strong> cross-activity GRF estimation from earbuds, the public dataset ImpactEarDS, and robustness to real-life conditions.
+</li></ul>
+</li></ul>
+<h2 id="my-takeaways">My takeaways</h2>
+<ol>
+<li>Earbuds can estimate ground reaction forces surprisingly well: about 5% NRMSE for walking and under 10% for running and jumping. But insole-based systems are still more accurate (around 3%).
+</li>
+<li>Classifying the activity is easy; reconstructing force curves per foot is the hard part. One general model works across activities, but its gain over a decent baseline (the LSTM) is mainly on jumping.
+</li>
+<li>Always check the comparison tables yourself: the claims in the text (beating WalkEar, insoles being "not accurate") don't fully match the numbers.
+</li></ol>
+<h2 id="ideas-to-try">Ideas to try</h2>
+<ul>
+<li><input type="checkbox" disabled> Download ImpactEarDS and check whether its centre-of-pressure data can be used to validate my insole.
+</li>
+<li><input type="checkbox" disabled> Compare my insole's vGRF error with these numbers, using the same metric (NRMSE over the whole curve, LOSO).
+</li>
+<li><input type="checkbox" disabled> Try a simple "classify the activity, then use a specialist model per activity" baseline on ImpactEarDS.
+</li>
+<li><input type="checkbox" disabled> Think about fusing insoles and earbuds: the foot for local pressure, the head for whole-body motion.
+</li></ul>
+<h2 id="references">References</h2>
+<ol>
+<li>J. Stuchbury-Wass, Y. Liu, K.-J. Butkow, J. Carter, Q. Yang, M. Ciliberto, E. Preatoni, D. Ma, and C. Mascolo. "WalkEar: Holistic Gait Monitoring using Earables." *2025 IEEE International Conference on Pervasive Computing and Communications (PerCom)*, 2025, pp. 99–109. https://doi.org/10.1109/PerCom64205.2025.00029
+</li>
+<li>J. Stuchbury-Wass, M. Ciliberto, Q. Yang, K.-J. Butkow, Y. Liu, T. Röddiger, E. Preatoni, D. Ma, and C. Mascolo. "ImpactEar: Cross Activity Ground Reaction Force Estimation using Earable IMUs." *Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.* 10, 3, Article 152 (September 2026), 25 pages. https://doi.org/10.1145/3831649
+</li></ol>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Sai (Emily) Peng</p>
+  </footer>
+</body>
+</html>

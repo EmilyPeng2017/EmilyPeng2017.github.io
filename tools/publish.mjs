@@ -15,7 +15,10 @@ const stateFile = path.join(root, "tools", "published.json");
 const forced = process.argv.slice(2).filter((a) => !a.startsWith("--")).map((a) => path.basename(a));
 
 const state = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile, "utf8")) : {};
-const hash = (file) => crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex");
+// Line endings are ignored, so a post checked out on Windows (CRLF) and on GitHub (LF)
+// counts as the same post.
+const hash = (file) =>
+  crypto.createHash("sha1").update(fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n")).digest("hex");
 const files = fs.readdirSync(postsDir).filter((f) => f.endsWith(".md")).sort();
 const save = () => fs.writeFileSync(stateFile, JSON.stringify(state, null, 2) + "\n");
 
