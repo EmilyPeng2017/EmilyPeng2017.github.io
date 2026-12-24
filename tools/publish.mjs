@@ -56,8 +56,9 @@ const makeThumbs = () => {
 };
 
 const refreshSite = () => {
-  // Description/share tags on every page, then the static post list with pictures on blogs.html.
+  // Description/share tags and visitor statistics on every page, then the static post list with pictures on blogs.html.
   runNode("seo-meta.mjs");
+  runNode("analytics.mjs");
   runNode("build-blog-index.mjs");
   makeThumbs();
   runNode("build-blog-index.mjs");
